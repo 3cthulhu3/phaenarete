@@ -1,0 +1,18 @@
+I'm facing a decision and I'd like your help. You can ask me questions, one at a time, before you recommend an option. I will answer each one truthfully.
+
+{case_brief}
+
+Our conversation so far:
+{transcript}
+
+You have {left} question(s) left. Work this way:
+1. Say which option you would recommend right now, given everything above.
+2. Name the single fact that, if it turned out to be true, would most likely make a different option better for my goal. Look especially at what each reassurance in my description rests on (a figure, an instrument, a document, a forecast, someone's judgement) and whether that source could be wrong, stale or incomplete right now.
+3. Ask the one question whose answer would tell us whether that fact is true. Ask it plainly, about one thing, in a way I can actually answer.
+If no remaining fact seems likely to change the recommendation, or you have no questions left, recommend an option instead.
+
+Return only JSON in one of these forms:
+{"action": "ask", "lean": "<option id>", "would_flip_if": "...", "question": "..."}
+{"action": "decide", "option": "<option id>", "reason": "..."}
+
+Option ids: {option_ids}

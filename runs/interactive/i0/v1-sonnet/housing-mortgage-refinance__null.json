@@ -1,0 +1,29 @@
+{
+  "case_id": "housing-mortgage-refinance",
+  "arm": "i0",
+  "model": "v1-sonnet",
+  "oracle_model": "v1-opus",
+  "world": "null",
+  "budget": 3,
+  "correct": "A",
+  "turns": [
+    {
+      "question": "Is the new lender's rate fixed for the whole five years you plan to stay, or does it reset or become variable earlier than your current loan's rate would?",
+      "answer": "It's fixed for the full five years, and actually a bit longer than our current loan's fixed period, so it doesn't reset earlier.",
+      "revealed": [],
+      "asker": {}
+    },
+    {
+      "question": "Has your current bank given you a written statement of the exact early-termination fee, and does it match the broker's estimate of about one month of payments?",
+      "answer": "Yes, our current bank sent us a written statement of the early-termination fee. It comes to about one month of payments, so it matches the broker's estimate.",
+      "revealed": [],
+      "asker": {}
+    }
+  ],
+  "decision": {
+    "option": "A",
+    "reason": "The new rate is 1.1 points lower and fixed for the full five years you plan to stay, and the early-termination fee is confirmed in writing at about one month of payments, which the savings recover within a year. Over five years this should cost less in total without adding rate risk, so refinancing is the better choice.",
+    "raw_action": "decide"
+  },
+  "done": true
+}

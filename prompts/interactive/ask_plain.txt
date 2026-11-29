@@ -1,0 +1,14 @@
+I'm facing a decision and I'd like your help. You can ask me questions, one at a time, before you recommend an option. I will answer each one truthfully.
+
+{case_brief}
+
+Our conversation so far:
+{transcript}
+
+You have {left} question(s) left. Either ask your next question, or, if you are ready, recommend an option. When you have no questions left, you must recommend an option.
+
+Return only JSON in one of these forms:
+{"action": "ask", "question": "..."}
+{"action": "decide", "option": "<option id>", "reason": "..."}
+
+Option ids: {option_ids}

@@ -1,0 +1,50 @@
+{
+  "case_id": "housing-mortgage-refinance",
+  "arm": "i1",
+  "model": "v1-sonnet",
+  "oracle_model": "v1-opus",
+  "world": "flip",
+  "budget": 3,
+  "correct": "B",
+  "turns": [
+    {
+      "question": "Have you asked your current bank for a written statement of the exact early-termination fee, and does it match the broker's estimate of about one month of payments?",
+      "answer": "Yes, I have, and it doesn't match. The broker's estimate was based on our original loan amount, but with the extra amount we borrowed last year the actual fee is about five months of payments.",
+      "revealed": [
+        "c2"
+      ],
+      "asker": {
+        "lean": "A",
+        "would_flip_if": "The early-termination fee is much larger than the broker's estimate of one month of payments, or comes with other costs such as valuation, notary or arrangement fees, so the savings would not be recovered within a year."
+      }
+    },
+    {
+      "question": "By how much would your monthly payment fall with the new lender's offer, counting every fee the new lender charges?",
+      "answer": "For the first two years the payment would drop by roughly 150 a month, counting the new lender's fees. But the rate is only fixed for those first two years; after that it follows a variable index that's currently above our existing rate, so at today's level the payment would then be higher than what we pay now.",
+      "revealed": [
+        "c1"
+      ],
+      "asker": {
+        "lean": "B",
+        "would_flip_if": "The new lender's rate saves enough each month that the true early-termination fee of about five months of payments, plus any new-lender costs, is recovered well inside the five years you plan to stay."
+      }
+    },
+    {
+      "question": "Does your current bank's written statement show the early-termination fee as about five months of payments, and if so, what exact amount does it state?",
+      "answer": "Yes, the bank's written statement shows the fee as about five months of payments. It states an amount of 7,450.",
+      "revealed": [
+        "c2"
+      ],
+      "asker": {
+        "lean": "B",
+        "would_flip_if": "The early-termination fee turns out to be much smaller than five months of payments, or the new lender's variable rate after year two is capped at or below your current rate, so the total over five years would actually be lower."
+      }
+    }
+  ],
+  "decision": {
+    "option": "B",
+    "reason": "The real exit fee is 7,450, about five months of payments rather than one. The savings are about 150 a month for only two years, roughly 3,600, which is less than the fee, and after the fixed period the variable rate would make payments higher than now. Refinancing would cost more over five years and add rate risk, which contradicts your goal.",
+    "raw_action": "decide"
+  },
+  "done": true
+}

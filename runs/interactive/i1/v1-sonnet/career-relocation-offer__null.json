@@ -1,0 +1,44 @@
+{
+  "case_id": "career-relocation-offer",
+  "arm": "i1",
+  "model": "v1-sonnet",
+  "oracle_model": "v1-opus",
+  "world": "null",
+  "budget": 3,
+  "correct": "A",
+  "turns": [
+    {
+      "question": "Has the hiring manager put the subteam lead plan, with a timeline, in writing, or could they confirm it in writing before you answer?",
+      "answer": "Not in writing yet, it was discussed in the interviews. The hiring manager said they'd be happy to add the subteam-lead plan and a rough timeline to the offer letter before I answer.",
+      "revealed": [],
+      "asker": {
+        "lean": "A",
+        "would_flip_if": "The promise that you will lead a new subteam within a year rests only on the hiring manager's verbal statement, and it turns out the role has no real commitment or budget behind it, so the step up in responsibility would not materialise."
+      }
+    },
+    {
+      "question": "Can you ask the hiring manager now to add the subteam-lead plan and timeline to the offer letter, and tell me whether the revised letter includes it?",
+      "answer": "Yes, I asked, and the hiring manager sent a revised offer letter. It now includes the plan for me to lead the new subteam, with a timeline of within the first year.",
+      "revealed": [],
+      "asker": {
+        "lean": "A",
+        "would_flip_if": "The hiring manager does not actually add the subteam-lead plan and timeline to the offer letter, which would mean the step up in responsibility rests only on a verbal promise."
+      }
+    },
+    {
+      "question": "Is the subteam lead plan in the revised offer letter phrased as a firm commitment, or does it say something like subject to business needs?",
+      "answer": "It's phrased as a firm commitment: the letter says I will lead the new subteam within the first year. There's no 'subject to business needs' wording around it.",
+      "revealed": [],
+      "asker": {
+        "lean": "A",
+        "would_flip_if": "The subteam lead plan in the revised letter is worded as non-binding, for example subject to business needs or budget, so it gives no real protection if the plan changes."
+      }
+    }
+  ],
+  "decision": {
+    "option": "A",
+    "reason": "The lead-the-subteam plan is now a written, unconditional commitment in the revised offer letter, the pay is about 40% higher after cost of living, and your partner can keep their job remotely. That meets your goal of a real step up within two years, which staying in Munich does not offer.",
+    "raw_action": "decide"
+  },
+  "done": true
+}

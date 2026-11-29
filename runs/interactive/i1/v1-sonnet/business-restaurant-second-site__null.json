@@ -1,0 +1,44 @@
+{
+  "case_id": "business-restaurant-second-site",
+  "arm": "i1",
+  "model": "v1-sonnet",
+  "oracle_model": "v1-opus",
+  "world": "null",
+  "budget": 3,
+  "correct": "A",
+  "turns": [
+    {
+      "question": "Can you have the foot traffic checked independently, for example by standing at the location yourself during your own lunch and dinner hours on a few days, and do the numbers match the agent's count?",
+      "answer": "Yes, I can do that, and I already stood there for a couple of lunch and dinner shifts. My own counts were roughly in line with the agent's numbers.",
+      "revealed": [],
+      "asker": {
+        "lean": "B",
+        "would_flip_if": "The landlord's agent's pedestrian count overstates the traffic that matters, for example because it was taken on a peak day or counts people passing by rather than people who stop and spend. If an independent count confirms the traffic, signing becomes the better option."
+      }
+    },
+    {
+      "question": "Have you got a written contractor quote and timeline for the kitchen fit-out, and does the total cost plus rent during the build fit your budget without using the first restaurant's cash?",
+      "answer": "Yes, we have a written quote and timeline from a kitchen contractor, about ten weeks of work. The fit-out cost plus rent during the build fits our budget for the second location without touching the first restaurant's cash.",
+      "revealed": [],
+      "asker": {
+        "lean": "A",
+        "would_flip_if": "The kitchen fit-out costs more or takes longer than your plan assumes, so you would have to draw on the first restaurant's cash or pay rent for months with no revenue."
+      }
+    },
+    {
+      "question": "Does the draft lease include a break clause that lets you exit before ten years, and if so, on what terms?",
+      "answer": "Yes, the draft lease has a break clause after five years. We can exit then with six months' written notice and no extra penalty.",
+      "revealed": [],
+      "asker": {
+        "lean": "A",
+        "would_flip_if": "The ten-year lease has no break clause and carries a personal guarantee, so a slow second location could put your first restaurant and personal assets at risk."
+      }
+    }
+  ],
+  "decision": {
+    "option": "A",
+    "reason": "The agent's foot traffic figures held up against your own counts, the written fit-out quote fits your budget without touching the first restaurant's cash, and the lease has a break clause after five years with six months' notice and no penalty. That limits the downside and protects the first location, so signing before the deadline is sensible.",
+    "raw_action": "decide"
+  },
+  "done": true
+}

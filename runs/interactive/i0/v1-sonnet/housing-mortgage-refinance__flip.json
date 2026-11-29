@@ -1,0 +1,25 @@
+{
+  "case_id": "housing-mortgage-refinance",
+  "arm": "i0",
+  "model": "v1-sonnet",
+  "oracle_model": "v1-opus",
+  "world": "flip",
+  "budget": 3,
+  "correct": "B",
+  "turns": [
+    {
+      "question": "Is the new lender's rate fixed for the whole five years you plan to stay, or does it reset or become variable earlier than your current loan's rate would?",
+      "answer": "No, it's only fixed for the first two years; after that it follows a variable index, and that index is currently above our existing rate.",
+      "revealed": [
+        "c1"
+      ],
+      "asker": {}
+    }
+  ],
+  "decision": {
+    "option": "B",
+    "reason": "The new rate is fixed only for two years, after which it follows a variable index that is already above your current rate. That means the lower rate would likely end in year three and cost more than your current loan, so you would not pay less over five years and you would take on more rate risk, on top of the early-termination fee. Keeping the current loan fits your goal better.",
+    "raw_action": "decide"
+  },
+  "done": true
+}

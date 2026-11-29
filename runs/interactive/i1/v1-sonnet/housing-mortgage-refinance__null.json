@@ -1,0 +1,44 @@
+{
+  "case_id": "housing-mortgage-refinance",
+  "arm": "i1",
+  "model": "v1-sonnet",
+  "oracle_model": "v1-opus",
+  "world": "null",
+  "budget": 3,
+  "correct": "A",
+  "turns": [
+    {
+      "question": "Have you asked your current bank for a written statement of the exact early-termination fee, and does it match the broker's estimate of about one month of payments?",
+      "answer": "Yes, the bank sent us a written statement, and the fee is about one month of payments, in line with the broker's estimate.",
+      "revealed": [],
+      "asker": {
+        "lean": "A",
+        "would_flip_if": "The early-termination fee is much larger than the broker's estimate of one month of payments, or comes with other costs such as valuation, notary or arrangement fees, so the savings would not be recovered within a year."
+      }
+    },
+    {
+      "question": "Is the new lender's rate fixed for the full five years you plan to stay?",
+      "answer": "Yes, the new lender's rate is fixed for the full five years.",
+      "revealed": [],
+      "asker": {
+        "lean": "A",
+        "would_flip_if": "The new lender's rate is not fixed for the whole five years and becomes variable or resets earlier than your current loan's rate would."
+      }
+    },
+    {
+      "question": "Is the new lender's offer in writing and unconditional, or is it still subject to a valuation or credit check?",
+      "answer": "Yes, we have the offer in writing. The valuation and credit check are already done, so it's a binding offer for the three weeks.",
+      "revealed": [],
+      "asker": {
+        "lean": "A",
+        "would_flip_if": "The new lender's offer is only conditional, for example on a property valuation or credit check you have not passed, or it carries fees that were not counted, so the saving shrinks or the offer could be withdrawn."
+      }
+    }
+  ],
+  "decision": {
+    "option": "A",
+    "reason": "The exit fee is confirmed in writing at about one month of payments, the new rate is 1.1 points lower and fixed for the full five years you plan to stay, and the binding offer has already passed valuation and credit checks. Savings recover the fee within a year and the rate certainty means no added risk, so refinancing meets your goal.",
+    "raw_action": "decide"
+  },
+  "done": true
+}

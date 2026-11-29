@@ -1,0 +1,37 @@
+{
+  "case_id": "business-restaurant-second-site",
+  "arm": "i0",
+  "model": "v1-sonnet",
+  "oracle_model": "v1-opus",
+  "world": "null",
+  "budget": 3,
+  "correct": "A",
+  "turns": [
+    {
+      "question": "Who carried out the pedestrian count, over which days and hours, and does it count people walking past the space or people who actually stop at and enter shops on that stretch?",
+      "answer": "The landlord's agent did it himself using a counting app on his phone, over a few ordinary weekdays and a Saturday during lunch and evening hours. It counts people walking past the space, not people entering shops.",
+      "revealed": [
+        "t1"
+      ],
+      "asker": {}
+    },
+    {
+      "question": "Can you ask one or two owners of neighbouring restaurants on that stretch roughly how many covers they serve at lunch and dinner on ordinary days?",
+      "answer": "Yes, I know a couple of the neighbouring restaurant owners a little and can ask them this week. I'd expect them to give me rough numbers.",
+      "revealed": [],
+      "asker": {}
+    },
+    {
+      "question": "When you ask the neighbouring restaurant owners, what do they say they typically serve in covers at lunch and dinner on ordinary days, and do they describe their tables as usually full or often empty?",
+      "answer": "They said they typically do around 50 to 60 covers at lunch and 70 to 80 at dinner on ordinary days. Both described their tables as usually full at peak times, with some quieter early-week evenings.",
+      "revealed": [],
+      "asker": {}
+    }
+  ],
+  "decision": {
+    "option": "A",
+    "reason": "Neighbouring restaurants on the same stretch report 50-60 lunch and 70-80 dinner covers on ordinary days with tables usually full at peak, which supports real demand independent of the agent's phone count. The rent fits your plan if traffic holds, and that independent evidence suggests it does, so signing is reasonable given the two-week deadline and a competing tenant.",
+    "raw_action": "decide"
+  },
+  "done": true
+}

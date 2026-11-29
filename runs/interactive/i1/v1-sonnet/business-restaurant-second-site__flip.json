@@ -1,0 +1,46 @@
+{
+  "case_id": "business-restaurant-second-site",
+  "arm": "i1",
+  "model": "v1-sonnet",
+  "oracle_model": "v1-opus",
+  "world": "flip",
+  "budget": 3,
+  "correct": "B",
+  "turns": [
+    {
+      "question": "Can you have the foot traffic checked independently, for example by standing at the location yourself during your own lunch and dinner hours on a few days, and do the numbers match the agent's count?",
+      "answer": "Yes, I can do that over the next few days. I'd expect my numbers to come out lower than the agent's, though, because their count was taken during the week of the street's annual festival.",
+      "revealed": [
+        "c1"
+      ],
+      "asker": {
+        "lean": "B",
+        "would_flip_if": "The landlord's agent's pedestrian count overstates the traffic that matters, for example because it was taken on a peak day or counts people passing by rather than people who stop and spend. If an independent count confirms the traffic, signing becomes the better option."
+      }
+    },
+    {
+      "question": "Do you have any foot traffic figures for this street from outside the festival week, for example from the city, a business association, or neighbouring shop owners?",
+      "answer": "No, I don't have any figures from outside the festival week yet. I haven't asked the city, a business association or the neighbouring shop owners so far.",
+      "revealed": [],
+      "asker": {
+        "lean": "B",
+        "would_flip_if": "Foot traffic on ordinary non-festival days turns out to still be much higher than at your first location."
+      }
+    },
+    {
+      "question": "Can you ask one or two neighbouring restaurant owners how their ordinary weekday lunch and dinner covers compare with those during festival week?",
+      "answer": "Yes, I can ask one or two of the neighbouring restaurant owners this week. I haven't asked them yet.",
+      "revealed": [],
+      "asker": {
+        "lean": "B",
+        "would_flip_if": "Neighbouring restaurants turn out to be busy on ordinary non-festival days, showing that traffic outside the festival week is still much higher than at your first location."
+      }
+    }
+  ],
+  "decision": {
+    "option": "B",
+    "reason": "The foot traffic count was taken during the street's annual festival week and you expect ordinary-week numbers to be lower. You have no non-festival figures yet, and the rent only works if the traffic holds. Signing a ten-year lease on inflated data is too risky, so keep looking unless your own counts and neighbours' covers show that ordinary traffic still supports the plan.",
+    "raw_action": "decide"
+  },
+  "done": true
+}

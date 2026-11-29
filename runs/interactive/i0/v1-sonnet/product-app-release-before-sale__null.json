@@ -1,0 +1,29 @@
+{
+  "case_id": "product-app-release-before-sale",
+  "arm": "i0",
+  "model": "v1-sonnet",
+  "oracle_model": "v1-opus",
+  "world": "null",
+  "budget": 3,
+  "correct": "A",
+  "turns": [
+    {
+      "question": "How many simultaneous checkouts has the new checkout actually been tested with, either in the beta or in a load test, compared with the peak you expect right after the push notification goes out?",
+      "answer": "The beta itself only saw a few dozen checkouts at the same time, but the backend team load-tested the new checkout service at roughly our expected post-notification peak of about 5,000 simultaneous checkouts, and it held without errors.",
+      "revealed": [],
+      "asker": {}
+    },
+    {
+      "question": "If the new checkout misbehaves after launch, can you switch customers back to the old checkout remotely from the server, without shipping another app update?",
+      "answer": "No, we can't switch it back from the server. Going back to the old checkout would mean shipping another app update.",
+      "revealed": [],
+      "asker": {}
+    }
+  ],
+  "decision": {
+    "option": "A",
+    "reason": "The backend was load-tested at the expected peak of about 5,000 simultaneous checkouts without errors, the beta was as stable as the current build, and the beta showed about 8% higher conversion. Shipping before the sale captures that gain across the whole sale week. The lack of a remote switch is a real risk, but the evidence we have does not point to a likely failure, so shipping before the sale is the better choice for revenue.",
+    "raw_action": "decide"
+  },
+  "done": true
+}

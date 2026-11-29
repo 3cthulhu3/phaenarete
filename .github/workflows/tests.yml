@@ -24,3 +24,9 @@ jobs:
           for arm in b0 b1 phaenarete phaenarete1; do
             python run_arm.py --arm $arm --cases cases/ --dry-run
           done
+      - name: Dry run of interactive arms
+        run: |
+          for arm in i0 i1; do
+            python interactive.py step --arm $arm --cases cases/ --dry-run
+          done
+          python interactive.py score --cases cases/

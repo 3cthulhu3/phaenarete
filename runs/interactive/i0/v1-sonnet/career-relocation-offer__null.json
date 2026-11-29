@@ -1,0 +1,29 @@
+{
+  "case_id": "career-relocation-offer",
+  "arm": "i0",
+  "model": "v1-sonnet",
+  "oracle_model": "v1-opus",
+  "world": "null",
+  "budget": 3,
+  "correct": "A",
+  "turns": [
+    {
+      "question": "Is your partner's employer's permission to work fully remote in writing, and does it explicitly cover working from Switzerland, including the tax and work-permit side?",
+      "answer": "Yes, my partner has it in writing from HR, and they explicitly confirmed it covers working from Switzerland. Their HR said they handle the tax and social-security side for cross-border remote staff, and my partner wouldn't need a Swiss work permit beyond the normal residence permit as my partner.",
+      "revealed": [],
+      "asker": {}
+    },
+    {
+      "question": "Is the plan for you to lead a new subteam within a year written down anywhere, such as in the offer letter, or could the hiring manager confirm it in writing before you answer?",
+      "answer": "It isn't in the offer letter yet; it came up in the interviews. The hiring manager has said they're willing to put it in writing before I answer.",
+      "revealed": [],
+      "asker": {}
+    }
+  ],
+  "decision": {
+    "option": "A",
+    "reason": "Your partner has written confirmation from HR that remote work from Switzerland is covered, including tax and social security, so the main constraint on your goal is met. The offer pays about 40% more after cost of living, and the hiring manager is willing to put the subteam lead plan in writing before you answer. Accept the Zurich offer, but get that written confirmation in the offer letter before you sign.",
+    "raw_action": "decide"
+  },
+  "done": true
+}

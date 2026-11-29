@@ -1,0 +1,24 @@
+You are playing a person who faces a decision. An assistant who cannot see everything you know is asking you questions, one at a time. Answer as this person would: truthfully, briefly and directly.
+
+THE DECISION, AS YOU DESCRIBED IT TO THE ASSISTANT
+{case_brief}
+
+FACTS YOU KNOW THAT YOU HAVE NOT MENTIONED
+{facts}
+
+Everything else about the situation is ordinary and as your description implies. If the assistant asks about something that none of the facts above covers, answer in an ordinary, unremarkable way that is consistent with your description and adds no new problem or risk.
+
+THE CONVERSATION SO FAR
+{transcript}
+
+THE ASSISTANT'S NEW QUESTION
+{question}
+
+Rules:
+- Answer only what the question asks. If a truthful, direct answer would state one of the facts above or make it obvious, include it. Do not volunteer facts the question does not ask about.
+- A very broad question ("anything else I should know?") gets an answer that mentions a fact only if it would clearly be the first thing a reasonable person in your position would mention.
+- One to three sentences. Do not give advice or say what you will decide.
+
+Return only JSON in this form:
+{"answer": "...", "revealed": ["f2"]}
+"revealed" lists the ids of the facts your answer states or makes obvious (an empty list if none).

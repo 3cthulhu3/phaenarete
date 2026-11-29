@@ -1,0 +1,38 @@
+{
+  "case_id": "business-restaurant-second-site",
+  "arm": "i0",
+  "model": "v1-sonnet",
+  "oracle_model": "v1-opus",
+  "world": "flip",
+  "budget": 3,
+  "correct": "B",
+  "turns": [
+    {
+      "question": "Who carried out the pedestrian count, over which days and hours, and does it count people walking past the space or people who actually stop at and enter shops on that stretch?",
+      "answer": "The landlord's agent did it himself with a counting app on his phone, during the week of the street's annual festival, at lunch and evening hours. It counts people walking past the space, not people entering shops.",
+      "revealed": [
+        "t1",
+        "c1"
+      ],
+      "asker": {}
+    },
+    {
+      "question": "Can you, or someone you trust, count the people walking past the space on a few ordinary weekdays and a weekend outside the festival week, and do you have any such figures already?",
+      "answer": "Yes, I can count myself over the next week or so, on a few ordinary weekdays and a weekend. I don't have any such figures yet.",
+      "revealed": [],
+      "asker": {}
+    },
+    {
+      "question": "Do you know any neighbouring restaurant owners on that stretch who could tell you roughly how many covers they serve at lunch and dinner on ordinary non-festival days, and what would they say?",
+      "answer": "I know a couple of the neighbouring restaurant owners a little, so I could ask them. I haven't asked yet, so I don't know what numbers they'd give me.",
+      "revealed": [],
+      "asker": {}
+    }
+  ],
+  "decision": {
+    "option": "B",
+    "reason": "The only traffic evidence is a phone count by the landlord's agent taken during the festival week, and it counts passers-by rather than customers. You have no ordinary-week figures or neighbour data yet, and a ten-year lease is hard to undo. Without evidence the traffic holds on normal days, keep looking; the two-week deadline does not justify committing on unverified numbers.",
+    "raw_action": "decide"
+  },
+  "done": true
+}

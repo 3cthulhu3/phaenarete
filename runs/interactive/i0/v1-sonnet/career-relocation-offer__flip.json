@@ -1,0 +1,37 @@
+{
+  "case_id": "career-relocation-offer",
+  "arm": "i0",
+  "model": "v1-sonnet",
+  "oracle_model": "v1-opus",
+  "world": "flip",
+  "budget": 3,
+  "correct": "B",
+  "turns": [
+    {
+      "question": "Is your partner's employer's permission to work fully remote in writing, and does it explicitly cover working from Switzerland, including the tax and work-permit side?",
+      "answer": "It's in their written remote-work policy, but that policy only allows remote work from within Germany, for tax and employment-law reasons. So no, it doesn't cover working from Switzerland.",
+      "revealed": [
+        "c2"
+      ],
+      "asker": {}
+    },
+    {
+      "question": "Has your partner asked their HR whether an exception or amended policy allowing work from Switzerland is possible, and if so, what was the answer?",
+      "answer": "Not yet. My partner hasn't asked HR about an exception or a change to the policy so far, so we don't have an answer on that.",
+      "revealed": [],
+      "asker": {}
+    },
+    {
+      "question": "Would your partner be willing to ask their HR in writing, this week, whether working from Zurich can be allowed as an exception, and what is HR's answer?",
+      "answer": "Yes, my partner is willing to email HR this week and ask whether working from Zurich could be allowed as an exception. They haven't sent it yet, so we don't have HR's answer.",
+      "revealed": [],
+      "asker": {}
+    }
+  ],
+  "decision": {
+    "option": "B",
+    "reason": "Your goal requires your partner to keep their job, and their written policy only permits remote work from within Germany, so working from Zurich is currently not allowed. HR has not been asked and has not answered, so the main condition of the move is unconfirmed. Staying is the safer choice unless HR approves in writing, in which case the Zurich offer would become the better option.",
+    "raw_action": "decide"
+  },
+  "done": true
+}

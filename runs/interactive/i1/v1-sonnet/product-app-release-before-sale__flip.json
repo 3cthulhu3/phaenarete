@@ -1,0 +1,44 @@
+{
+  "case_id": "product-app-release-before-sale",
+  "arm": "i1",
+  "model": "v1-sonnet",
+  "oracle_model": "v1-opus",
+  "world": "flip",
+  "budget": 3,
+  "correct": "B",
+  "turns": [
+    {
+      "question": "What was the highest number of simultaneous checkouts the beta build has actually handled, compared with the number you expect in the first hour after the push notification goes out to 2 million users?",
+      "answer": "The beta build itself peaked at around a hundred simultaneous checkouts, far below the several thousand we expect in the first hour after the push. The backend was load-tested separately at about that expected peak and handled it fine.",
+      "revealed": [],
+      "asker": {
+        "lean": "B",
+        "would_flip_if": "The beta's stability and conversion results come from a load far below the sale's peak, so the new checkout could fail under the push-notification surge. The opposite flip is also possible: if the new checkout has already been load-tested at or above the expected sale peak, shipping before the sale becomes the better option."
+      }
+    },
+    {
+      "question": "Can the new checkout be switched off remotely, so customers fall back to the old checkout without a new app release?",
+      "answer": "No, it can't be switched off remotely. Falling back to the old checkout would mean shipping another app update.",
+      "revealed": [],
+      "asker": {
+        "lean": "A",
+        "would_flip_if": "There is no way to switch back to the old checkout without shipping another app update, so a client-side problem under peak load could not be fixed during the sale."
+      }
+    },
+    {
+      "question": "How many simultaneous checkouts did the backend hold in its highest load-test run, and did it still respond normally at that level?",
+      "answer": "The highest run held about 5,000 simultaneous checkouts. Response times stayed normal and there were no errors at that level.",
+      "revealed": [],
+      "asker": {
+        "lean": "A",
+        "would_flip_if": "The load test that cleared the backend ran at only the expected peak with no headroom, so a slightly bigger rush from the push notification would break checkout with no way to switch it off."
+      }
+    }
+  ],
+  "decision": {
+    "option": "B",
+    "reason": "The new checkout cannot be switched off remotely, so any problem during sale week would take an app update and store review to fix. The beta build itself has only been seen at about 100 simultaneous checkouts versus several thousand expected, and the backend load test does not show that the app or payment path behaves properly at that scale. The 8% conversion lift is attractive, but an unrecoverable checkout failure at the sale launch costs far more than the gain, so ship after the sale.",
+    "raw_action": "decide"
+  },
+  "done": true
+}

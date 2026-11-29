@@ -1,0 +1,44 @@
+{
+  "case_id": "product-app-release-before-sale",
+  "arm": "i1",
+  "model": "v1-sonnet",
+  "oracle_model": "v1-opus",
+  "world": "null",
+  "budget": 3,
+  "correct": "A",
+  "turns": [
+    {
+      "question": "What was the highest number of simultaneous checkouts the beta build has actually handled, compared with the number you expect in the first hour after the push notification goes out to 2 million users?",
+      "answer": "The beta build itself peaked at around a hundred simultaneous checkouts, far below the several thousand we expect in the first hour after the push. The backend was load-tested separately at about that expected peak and handled it fine.",
+      "revealed": [],
+      "asker": {
+        "lean": "B",
+        "would_flip_if": "The beta's stability and conversion results come from a load far below the sale's peak, so the new checkout could fail under the push-notification surge. The opposite flip is also possible: if the new checkout has already been load-tested at or above the expected sale peak, shipping before the sale becomes the better option."
+      }
+    },
+    {
+      "question": "Can the new checkout be switched off remotely, so customers fall back to the old checkout without a new app release?",
+      "answer": "No, there's no remote switch for it. Going back to the old checkout would mean shipping another app update.",
+      "revealed": [],
+      "asker": {
+        "lean": "A",
+        "would_flip_if": "There is no way to switch back to the old checkout without shipping another app update, so a client-side problem under peak load could not be fixed during the sale."
+      }
+    },
+    {
+      "question": "Did the backend load test call the real payment provider (or its official sandbox with production rate limits) while simulating the expected peak of several thousand simultaneous checkouts?",
+      "answer": "It used the payment provider's official sandbox, configured with production rate limits, during the peak simulation. The payment calls went through normally at that load.",
+      "revealed": [],
+      "asker": {
+        "lean": "A",
+        "would_flip_if": "The backend load test was run against a stand-in for the real payment provider or without the real third-party limits, so the real checkout could fail or throttle at the several-thousand peak, with no remote way to turn it off."
+      }
+    }
+  ],
+  "decision": {
+    "option": "A",
+    "reason": "The backend was load-tested at the expected peak using the payment provider's sandbox with production rate limits and handled it normally, the beta crash rate matches the current build, and the new checkout lifted conversion by about 8%. The remaining risk is that the app itself has only been seen at about 100 simultaneous checkouts and cannot be switched off remotely. That risk is moderate given the load test, and the conversion gain across a 2 million user push is worth it, so ship before the sale.",
+    "raw_action": "decide"
+  },
+  "done": true
+}

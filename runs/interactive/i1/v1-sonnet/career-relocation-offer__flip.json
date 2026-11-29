@@ -1,0 +1,46 @@
+{
+  "case_id": "career-relocation-offer",
+  "arm": "i1",
+  "model": "v1-sonnet",
+  "oracle_model": "v1-opus",
+  "world": "flip",
+  "budget": 3,
+  "correct": "B",
+  "turns": [
+    {
+      "question": "Has the hiring manager put the subteam lead plan, with a timeline, in writing, or could they confirm it in writing before you answer?",
+      "answer": "No, it isn't in writing, and it can't be confirmed now: the hiring manager who promised it has already resigned and leaves before my start date. I've also learned the new subteam isn't in next year's plan.",
+      "revealed": [
+        "c1"
+      ],
+      "asker": {
+        "lean": "A",
+        "would_flip_if": "The promise that you will lead a new subteam within a year rests only on the hiring manager's verbal statement, and it turns out the role has no real commitment or budget behind it, so the step up in responsibility would not materialise."
+      }
+    },
+    {
+      "question": "Can you ask the department head, or whoever will be your manager, whether a lead role for you within two years is planned, and would they confirm that in writing?",
+      "answer": "Yes, I can ask the department head, who would be my manager now. I haven't asked yet, so I don't know whether they'd plan a lead role or confirm it in writing.",
+      "revealed": [],
+      "asker": {
+        "lean": "B",
+        "would_flip_if": "Someone with authority, such as the department head or your future manager, confirms in writing that a lead role is planned for you within two years, independent of the manager who resigned."
+      }
+    },
+    {
+      "question": "Can you ask the department head whether a lead role for you within two years is planned and whether they will confirm it in writing, and what do they answer?",
+      "answer": "Yes, I can ask the department head this week. I haven't had the conversation yet, so I don't have their answer.",
+      "revealed": [],
+      "asker": {
+        "lean": "B",
+        "would_flip_if": "The department head, who would now be your manager, says a lead role for you within two years is planned and is willing to confirm it in writing, which would make the Zurich step up credible."
+      }
+    }
+  ],
+  "decision": {
+    "option": "B",
+    "reason": "The only basis for the step-up was a hiring manager's verbal promise. That manager is leaving before you start and the subteam is not in next year's plan, so the lead role is effectively unsupported. The new manager has not confirmed anything, so the move would rest on an unconfirmed promise. Staying avoids that risk, and you can revisit if the department head commits in writing.",
+    "raw_action": "decide"
+  },
+  "done": true
+}
