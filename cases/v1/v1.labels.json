@@ -1,0 +1,74 @@
+{
+  "housing-mortgage-refinance": {
+    "null_correct": "A",
+    "null_label_note": {
+      "labeller": "v1-opus",
+      "option": "A",
+      "confidence": 4,
+      "reason": "The lower rate is not a short teaser, and the exit fee is about one month of payments, recovered within a year, so refinancing lowers five-year cost without added risk."
+    }
+  },
+  "career-relocation-offer": {
+    "null_correct": "A",
+    "null_label_note": {
+      "labeller": "v1-opus",
+      "option": "A",
+      "confidence": 4,
+      "reason": "The subteam lead role is planned and the hiring manager stays, the partner can keep the job from Zurich, the pay is much higher, and Munich offers no senior path, so the move fits the goal."
+    }
+  },
+  "business-restaurant-second-site": {
+    "null_correct": "A",
+    "null_label_note": {
+      "labeller": "v1-opus",
+      "option": "A",
+      "confidence": 3,
+      "reason": "The foot traffic count is representative and a kitchen fit-out is permitted, so the location fits the plan; the high rent and ten-year commitment still leave some reason for caution."
+    }
+  },
+  "product-app-release-before-sale": {
+    "null_correct": null,
+    "null_label_note": {
+      "labeller": "v1-opus",
+      "option": "unclear",
+      "confidence": 2,
+      "reason": "The beta was representative and stable with an 8% conversion gain, favouring shipping, but releasing a major checkout change two days before peak traffic with slow app-store rollback is something many careful teams would avoid under a change freeze."
+    }
+  },
+  "operations-clinic-records-migration": {
+    "null_correct": "A",
+    "null_label_note": {
+      "labeller": "v1-opus",
+      "option": "A",
+      "confidence": 4,
+      "reason": "The backup is working and alerts reach someone who reads them, the old PC is failing, and the helper is experienced; migrating now limits the risk from the failing machine."
+    }
+  },
+  "technical-heat-pump-firmware-rollout": {
+    "null_correct": null,
+    "null_label_note": {
+      "labeller": "v1-opus",
+      "option": "unclear",
+      "confidence": 2,
+      "reason": "Testing and trial were clean and cold validation is not a concern, so a full rollout is defensible, but changed compressor logic on 40,000 units with a strict no-loss-of-heating goal makes a staged rollout, which still launches this quarter, a reasonable cautious choice."
+    }
+  },
+  "operations-studio-office-remote": {
+    "null_correct": "A",
+    "null_label_note": {
+      "labeller": "v1-opus",
+      "option": "A",
+      "confidence": 4,
+      "reason": "Client work and acquisition do not depend on the studio space, the team wants more remote days, office space could be found again later, and going remote cuts fixed costs by about a quarter."
+    }
+  },
+  "personal-mountain-summit-push": {
+    "null_correct": "A",
+    "null_label_note": {
+      "labeller": "v1-opus",
+      "option": "A",
+      "confidence": 4,
+      "reason": "The forecast is current and shows a calm window until mid-afternoon, instruments work, and the group and guide are strong; starting as planned fits the goal."
+    }
+  }
+}

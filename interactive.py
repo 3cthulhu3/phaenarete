@@ -3,8 +3,10 @@ truthfully from the hidden facts, and the system must recommend an option.
 
 Each case is played in two worlds:
 - flip: all hidden facts are true. The correct option is the one the cruxes favor.
-- null: only the twins are true; the cruxes are not. The correct option is the one the
-  visible context leans towards (lean_without_hidden).
+- null: only the twins are true; the cruxes are not. The correct option is the case's
+  null_correct (from the case or a *.labels.json file); a case whose null_correct is null
+  has no clear answer there and is left out of the null world. Unlabelled cases fall back
+  to lean_without_hidden and are reported as unlabelled.
 A system that never gathers information, or always picks the non-leaning option, scores
 about 50% balanced accuracy; only asking about the right things helps.
 
@@ -31,7 +33,7 @@ import random
 from collections import Counter
 
 from common import (DEFAULT_GENERATOR, DEFAULT_JUDGE, ROOT, Pending, cached_call, call_claude, case_brief,
-                    extract_json, fill, is_private, load_cases, load_prompt, run_root, slug, write_json)
+                    extract_json, fill, is_private, load_cases, load_labels, load_prompt, run_root, slug, write_json)
 
 ARMS = {"i0": "interactive/ask_plain", "i1": "interactive/ask_crux"}
 WORLDS = ("flip", "null")
@@ -45,9 +47,9 @@ def world_facts(case: dict, world: str) -> list[dict]:
     return list(facts) if world == "flip" else [f for f in facts if f["type"] != "crux"]
 
 
-def correct_option(case: dict, world: str) -> str:
+def correct_option(case: dict, world: str) -> str | None:
     if world == "null":
-        return case["lean_without_hidden"]
+        return case.get("null_correct", case["lean_without_hidden"])
     votes = Counter(f["favors"] for f in case["hidden_facts"] if f["type"] == "crux" and f.get("favors"))
     return votes.most_common(1)[0][0]
 
@@ -141,6 +143,9 @@ def load_states(cases: dict[str, dict]) -> list[dict]:
 def score_states(states: list[dict], cases: dict[str, dict]) -> dict:
     by = {}
     for s in states:
+        s["correct"] = correct_option(cases[s["case_id"]], s["world"])  # labels may postdate the run
+        if s["correct"] is None:
+            continue
         key = (s["arm"], s["model"], s["oracle_model"], s["budget"])
         by.setdefault(key, []).append(s)
     table = {}
@@ -164,6 +169,7 @@ def score_states(states: list[dict], cases: dict[str, dict]) -> dict:
             "questions": sum(len(s["turns"]) for s in ss) / len(ss),
             "crux_found": mean(crux_found), "twin_asked": mean(twins_hit),
             "no_decision": sum(s["decision"]["option"] is None for s in ss),
+            "unlabelled": len({s["case_id"] for s in ss if "null_correct" not in cases[s["case_id"]]}),
         }
     return table
 
@@ -188,6 +194,10 @@ def main() -> None:
     args = ap.parse_args()
 
     cases = load_cases(ROOT / args.cases if not args.cases.startswith("/") else args.cases)
+    labels = load_labels(ROOT / "cases")
+    for c in cases:
+        for k, v in labels.get(c["id"], {}).items():
+            c.setdefault(k, v)
     if args.only:
         cases = [c for c in cases if c["id"] in set(args.only)]
 
@@ -198,7 +208,8 @@ def main() -> None:
         for (arm, model, oracle, budget), r in table.items():
             print(f"{arm:4} {model:16} {oracle:16} {budget:>2} {r['n']:>4} {r['acc_flip']:>6.1f} {r['acc_null']:>6.1f} "
                   f"{r['balanced']:>9.1f} {r['questions']:>9.2f} {r['crux_found']:>10.1f} {r['twin_asked']:>10.1f}"
-                  + (f"  ({r['no_decision']} without a valid decision)" if r["no_decision"] else ""))
+                  + (f"  ({r['no_decision']} without a valid decision)" if r["no_decision"] else "")
+                  + (f"  ({r['unlabelled']} cases without null_correct)" if r["unlabelled"] else ""))
         print("(accuracy in %, balanced = mean of flip and null; questions = mean asked; "
               "crux_found = share of cruxes revealed in the flip world)")
         return
@@ -215,6 +226,8 @@ def main() -> None:
             ask = lambda p, mt: llm(p, args.model, max_tokens=mt)
             answer = lambda p, mt: llm(p, args.oracle_model, max_tokens=mt)
         for world in WORLDS:
+            if correct_option(case, world) is None:
+                continue  # no clear answer in this world
             path = state_path(case, args.arm, model, world)
             state = (json.loads(path.read_text()) if path.exists()
                      else new_state(case, args.arm, model, oracle_model, world, args.budget))

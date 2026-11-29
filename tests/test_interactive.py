@@ -17,6 +17,23 @@ class InteractiveTest(unittest.TestCase):
         self.assertEqual(it.correct_option(self.case, "flip"), "B")
         self.assertEqual(it.correct_option(self.case, "null"), self.case["lean_without_hidden"])
 
+    def test_null_correct_overrides_and_excludes(self):
+        c = dict(self.case, null_correct="B")
+        self.assertEqual(it.correct_option(c, "null"), "B")
+        c = dict(self.case, null_correct=None)
+        self.assertIsNone(it.correct_option(c, "null"))
+        self.assertEqual(it.correct_option(c, "flip"), "B")
+
+    def test_labels_files_are_not_cases(self):
+        import json, tempfile
+        from pathlib import Path
+        from common import load_labels
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "a.json").write_text(json.dumps([dict(self.case, id="x")]))
+            Path(d, "a.labels.json").write_text(json.dumps({"x": {"null_correct": None}}))
+            self.assertEqual([c["id"] for c in load_cases(d)], ["x"])
+            self.assertEqual(load_labels(d), {"x": {"null_correct": None}})
+
     def test_oracle_prompt_hides_cruxes_in_null_world(self):
         p = it.oracle_prompt(self.case, "null", [], "Is the rate fixed?")
         for f in self.case["hidden_facts"]:

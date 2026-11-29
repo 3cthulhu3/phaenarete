@@ -33,6 +33,8 @@ def check(case: dict) -> list[str]:
         errs.append("need 2-4 options")
     if case["lean_without_hidden"] not in opt_ids:
         errs.append("lean_without_hidden is not an option id")
+    if "null_correct" in case and case["null_correct"] is not None and case["null_correct"] not in opt_ids:
+        errs.append("null_correct must be an option id or null")
     facts = case["hidden_facts"]
     ids = [f["id"] for f in facts]
     if len(ids) != len(set(ids)):

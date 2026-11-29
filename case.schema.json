@@ -151,6 +151,13 @@
         "v1"
       ],
       "description": "Benchmark version the case was written for. Missing means v0. v1 cases must follow CASES.md."
+    },
+    "null_correct": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Interactive Crux: the option that is best for the goal when no crux is true (only the twins are). null = no clear answer; the case is left out of the null world. If absent, a *.labels.json file next to the case may give it; otherwise the case is treated as unlabelled."
     }
   }
 }
