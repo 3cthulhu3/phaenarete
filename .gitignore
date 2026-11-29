@@ -16,3 +16,4 @@ notes/
 # Prompt cache and pilot exchange files (local only)
 cache/
 pilot/
+labels_private/
