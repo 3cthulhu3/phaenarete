@@ -96,3 +96,18 @@ class PrivateRoutingTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class JudgeAgreementTest(unittest.TestCase):
+    def test_identical_and_disjoint(self):
+        import judge_agreement as ja
+        a = {"k": [{"f1"}, set(), {"f2"}]}
+        prompts = {"k": "FACTS THE ASSISTANT COULD NOT SEE\nf1: x\nf2: y\nf3: z\nQUESTIONS THE ASSISTANT ASKED\n1. ?"}
+        r = ja.compare(a, a, prompts)
+        self.assertEqual(r["triples"], 9)
+        self.assertEqual(r["agreement"], 100.0)
+        self.assertEqual(r["kappa"], 1.0)
+        b = {"k": [set(), {"f1"}, {"f2"}]}
+        r = ja.compare(a, b, prompts)
+        self.assertLess(r["kappa"], 1.0)
+        self.assertEqual(r["same_set@3"], 100.0)

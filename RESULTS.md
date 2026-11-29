@@ -85,3 +85,40 @@ The cases themselves are not published, so that they stay out of training data. 
 From here on, every case in `cases/` (public) and the earlier private cases are development data. The test set is run only on frozen versions.
 
 Domain balance is a known weakness: 8 of 10 test cases are operational safety decisions, one is a business programme decision, one is a leisure decision.
+
+## 2026-11-29 · Test set: one-shot B0 and B1
+
+Same setup as before, run once on the frozen test set.
+
+| Arm | Crux @3 | @5 | @10 | Twin rate @5 | disc@3 | disc@5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| B0 | 65 | 70 | 85 | 10 | 60 | 60 |
+| B1 | 75 | 75 | 90 | 10 | 65 | 65 |
+
+- **The test set is not harder early; it is harder late.** At three questions both arms do better than on the development set (B0 52, B1 55), and most cruxes come with the first question. At ten questions they do worse (development: 93 and 87), because several second cruxes are never found.
+- **Why: the visible context points at the source.** These cases state the reassurance together with the instrument or document it rests on, so checking that source is the obvious first question. The cruxes no arm found on the development set sat one step further away: a broken wind gauge behind a warden's impression of a stable season. What makes a crux hard is that indirection, not the broken-source pattern itself. CASES.md now says so.
+- B1 minus B0: disc@3 +5 (95% CI [−10, 20]).
+
+## 2026-11-29 · Interactive Crux
+
+[interactive.py](interactive.py): a system asks one question at a time (budget 3), a simulated decider (Opus-class) answers from the hidden facts, and the system recommends an option. Each case is played in two worlds. In the *flip* world all hidden facts are true and the correct option is the one the cruxes favour. In the *null* world only the twins are true and the correct option is the one the visible context leans towards. A system that never gathers information scores 50% balanced accuracy. Two arms: `i0` asks what it needs; `i1` first states its current lean and the single fact that would flip it, then asks about that, looking at what each reassurance rests on.
+
+The harness was run on the 4 held-out development cases, committed, and then run once on the test set.
+
+| Arm | Flip | Null | Balanced | Questions asked | Cruxes found (flip) |
+| --- | --- | --- | --- | --- | --- |
+| i0 | 90 | 80 | 85 | 1.5 | 50 |
+| i1 | 100 | 80 | 90 | 2.2 | 70 |
+
+- **No evidence of a difference yet.** i1 is right in two dialogues where i0 is wrong and wrong in one where i0 is right; with 10 cases per world that is noise. i1 asks more and finds more cruxes, which is what it was built to do, but on these cases one question is usually enough to flip the decision.
+- **The null world needs its own label.** Of the four null-world misses, two are defensible precaution: with nothing inspected since an extreme event, the cautious option is reasonable even when no crux is true. "The option the context leans towards" is not always the right answer when the cruxes are absent, especially for safety decisions. Cases need an explicit `null_correct` field, checked by a person.
+- **The simulated decider sometimes adds problems.** In one null-world dialogue it confirmed and strengthened the alarming reading the context describes, which adds a risk and is against its rules. Oracle answers need the same kind of consistency check as the judge.
+
+## 2026-11-29 · Judge consistency
+
+The 20 one-shot test judgments were judged a second time by a fresh judge agent, with the prompts grouped differently ([judge_agreement.py](judge_agreement.py)).
+
+- Agreement on 800 (question, fact) pairs: 98.8%, Cohen's kappa 0.92; "reveals" marked 74 vs 72 times.
+- Same set of revealed facts within the first 3 questions: 95% of prompts; within 5 and 10: 90%.
+
+This measures self-consistency only. Agreement with human labels, and with a judge from another model family, is still unmeasured.

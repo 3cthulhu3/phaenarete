@@ -38,3 +38,8 @@ This filter makes the set harder for B0 and B1 specifically. Report results with
 ## Template
 
 Copy `cases/TEMPLATE.json`, add `"benchmark": "v1"` and a `how_to_learn` line to each crux.
+
+## Lessons from the test set (2026-11-29)
+
+- **Write for indirection.** If the visible context states a reassurance together with its source (for example, "the onboard computer shows a margin"), checking that source is the obvious first question and the crux is easy. Hard cruxes sit one step further away: the context gives someone's impression, and the crux is a broken or partial source behind it that the context does not name.
+- **Say what is right when the cruxes are false.** For interactive Crux, the null world assumes the leaning option is correct when no crux is true. For safety decisions a precautionary option can be right anyway. Until cases have an explicit `null_correct` field, write the visible context so that, without the cruxes, the leaning option is clearly the better one.

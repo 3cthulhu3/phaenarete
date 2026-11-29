@@ -8,14 +8,15 @@ Phaenarete finds the questions worth answering before a decision. The name is So
 
 ## Where it stands
 
-Two pipeline designs have lost to a single plain prompt ("the 10 most important questions before I decide"). On 14 v1 cases the plain prompt reveals 93% of cruxes within ten questions; pipeline v1 reveals 68%. The full record, with confidence intervals and error analysis, is in [RESULTS.md](RESULTS.md).
+Two pipeline designs have lost to a single plain prompt ("the 10 most important questions before I decide"). On 14 development cases the plain prompt reveals 93% of cruxes within ten questions; pipeline v1 reveals 68%. A private test set of 10 cases from public investigation reports is frozen (its hash is in RESULTS.md), and an interactive version of Crux now exists. The full record, with confidence intervals and error analysis, is in [RESULTS.md](RESULTS.md).
 
 What has held up so far:
 - **Twins work.** Plausible zero-value facts make discrimination measurable: arms do ask about them (twin rate 10–17% at five questions).
-- **Model-written cruxes are findable by models.** The cruxes no arm finds share a pattern: a reassurance in the context rests on a source that is broken, stale or incomplete (an iced-up wind gauge behind "the season has been stable", a crash dashboard that leaves out the oldest OS version).
+- **What makes a crux hard is indirection.** When the context states a reassurance and its source, models check the source with their first question. The cruxes no arm finds sit one step further away, such as a broken instrument behind someone's impression.
 - **Adding stages in front of the question writer has hurt.** v0 spread questions over a quota of question types; v1's premortem turned questions into mitigation of the leaning option instead of tests of the choice.
+- **Interactive Crux works as a harness, but does not yet separate systems.** On the test set a plain asker reaches 85% balanced accuracy and a crux-seeking asker 90%, a difference well inside the noise of 10 cases. The judge agrees with itself (kappa 0.92); its agreement with people is unmeasured.
 
-Next: a frozen test set from public investigation reports, then an interactive version of Crux, where a system asks one question at a time, gets truthful answers and must recommend an option.
+Next: an explicit null-world answer for every case, cases written for indirection, an oracle consistency check, and human labels for a sample of judge and oracle calls.
 
 ## Layout
 
@@ -31,12 +32,15 @@ prompts/b1.txt       same, with a taxonomy of question types in the prompt
 prompts/judge.txt    judge prompt (sees hidden facts under neutral ids)
 prompts/pipeline/    prompts of pipeline v0 (parse, generate, critic)
 prompts/pipeline1/   prompts of pipeline v1 (map, ask)
+prompts/interactive/ asker prompts (i0, i1) and the simulated decider (oracle)
 pipeline.py          pipeline v0: three model stages + deterministic selection
 pipeline1.py         pipeline v1: map -> ask
 run_arm.py           generates questions for one arm (b0, b1, phaenarete, phaenarete1)
 judge.py             judges which hidden facts each question would reveal
 score.py             metrics, per-category view, paired comparison with bootstrap CI
 difficulty.py        per-case check: is a case too easy for every arm?
+interactive.py       interactive Crux: one question at a time, simulated decider, flip and null worlds
+judge_agreement.py   agreement between two judge passes (raw, kappa, same set at k)
 validate_cases.py    checks cases against the schema and the v1 rules
 pilot.py             export prompts / ingest replies for the prompt-cache backend
 inspect_run.py       readable view of one run with its judge results
@@ -85,7 +89,7 @@ On Windows PowerShell: set the key with `$env:ANTHROPIC_API_KEY="..."` and use `
 
 ## Known limits
 
-- One-shot question lists only, so far.
+- The interactive null world uses the leaning option as the right answer, which is not always right (see RESULTS.md).
 - The judge is a model from the same family as the generator. Its consistency and agreement with human labels have not been measured yet.
 - 14 to 30 cases give wide confidence intervals; read the CI, not just the mean.
 
