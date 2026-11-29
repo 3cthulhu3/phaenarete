@@ -8,7 +8,7 @@ Phaenarete finds the questions worth answering before a decision. The name is So
 
 ## Where it stands
 
-Two pipeline designs have lost to a single plain prompt ("the 10 most important questions before I decide"). On 14 development cases the plain prompt reveals 93% of cruxes within ten questions; pipeline v1 reveals 68%. A private test set of 10 cases from public investigation reports is frozen (its hash is in RESULTS.md), and an interactive version of Crux now exists. The full record, with confidence intervals and error analysis, is in [RESULTS.md](RESULTS.md).
+Two pipeline designs have lost to a single plain prompt ("the 10 most important questions before I decide"). On 14 development cases the plain prompt reveals 93% of cruxes within ten questions; pipeline v1 reveals 68%. Two private test sets are frozen (their hashes are in RESULTS.md): 10 cases from public investigation reports, and 13 written for indirection across eight domains. An interactive version of Crux exists, with explicit null-world answers and a check on the simulated decider. The full record, with confidence intervals and error analysis, is in [RESULTS.md](RESULTS.md).
 
 What has held up so far:
 - **Twins work.** Plausible zero-value facts make discrimination measurable: arms do ask about them (twin rate 10–17% at five questions).
@@ -16,7 +16,7 @@ What has held up so far:
 - **Adding stages in front of the question writer has hurt.** v0 spread questions over a quota of question types; v1's premortem turned questions into mitigation of the leaning option instead of tests of the choice.
 - **Interactive Crux works as a harness, but does not yet separate systems.** On the test set a plain asker reaches 85% balanced accuracy and a crux-seeking asker 90%, a difference well inside the noise of 10 cases. The judge agrees with itself (kappa 0.92); its agreement with people is unmeasured.
 
-Next: an explicit null-world answer for every case, cases written for indirection, an oracle consistency check, and human labels for a sample of judge and oracle calls.
+Next: run test set v2 (one-shot and interactive, budgets 3 and 5, with the decider check on), and compare the judge with human labels on a sample of 40 question-fact pairs.
 
 ## Layout
 
@@ -41,6 +41,7 @@ score.py             metrics, per-category view, paired comparison with bootstra
 difficulty.py        per-case check: is a case too easy for every arm?
 interactive.py       interactive Crux: one question at a time, simulated decider, flip and null worlds
 judge_agreement.py   agreement between two judge passes (raw, kappa, same set at k)
+null_label.py        labels each case's null-world answer with a labeller model (*.labels.json)
 validate_cases.py    checks cases against the schema and the v1 rules
 pilot.py             export prompts / ingest replies for the prompt-cache backend
 inspect_run.py       readable view of one run with its judge results
