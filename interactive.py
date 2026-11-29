@@ -76,16 +76,31 @@ def asker_prompt(case: dict, arm: str, turns: list[dict], budget: int) -> str:
                 left=str(budget - len(turns)), option_ids=", ".join(o["id"] for o in case["options"]))
 
 
-def oracle_prompt(case: dict, world: str, turns: list[dict], question: str) -> str:
+def oracle_prompt(case: dict, world: str, turns: list[dict], question: str, problem: str = "") -> str:
     facts, _ = neutral(case, world)
-    return fill(load_prompt("interactive/oracle"), case_brief=case_brief(case), facts=facts,
-                transcript=transcript(turns), question=question)
+    p = fill(load_prompt("interactive/oracle"), case_brief=case_brief(case), facts=facts,
+             transcript=transcript(turns), question=question)
+    if problem:
+        p += ("\n\nA previous answer to this question was rejected because it broke a rule: " + problem
+              + "\nAnswer again, following the rules.")
+    return p
+
+
+def check_prompt(case: dict, world: str, turns: list[dict], question: str, answer: str, revealed: list[str]) -> str:
+    facts, _ = neutral(case, world)
+    return fill(load_prompt("interactive/oracle_check"), case_brief=case_brief(case), facts=facts,
+                transcript=transcript(turns), question=question, answer=answer,
+                revealed=", ".join(revealed) or "nothing")
 
 
 # ---------- one dialogue ----------
 
-def advance(case: dict, state: dict, ask, answer) -> dict:
-    """Advance a dialogue until it is done or a model reply is missing (Pending propagates)."""
+def advance(case: dict, state: dict, ask, answer, check=None) -> dict:
+    """Advance a dialogue until it is done or a model reply is missing (Pending propagates).
+
+    With check, every simulated-decider answer is reviewed against its rules; an answer that
+    fails is regenerated once with the problem named, and the review is stored in the turn.
+    """
     option_ids = {o["id"] for o in case["options"]}
     _, mapping = neutral(case, state["world"])
     while not state["done"]:
@@ -95,9 +110,21 @@ def advance(case: dict, state: dict, ask, answer) -> dict:
         if action == "ask" and left > 0 and str(reply.get("question", "")).strip():
             q = str(reply["question"]).strip()
             o = extract_json(answer(oracle_prompt(case, state["world"], state["turns"], q), 800))
+            review = None
+            if check is not None:
+                review = extract_json(check(check_prompt(case, state["world"], state["turns"], q,
+                                                         str(o.get("answer", "")), list(o.get("revealed", []))), 400))
+                if not review.get("ok", True):
+                    first = o
+                    o = extract_json(answer(oracle_prompt(case, state["world"], state["turns"], q,
+                                                          str(review.get("problem", ""))), 800))
+                    review = {**review, "rejected_answer": first.get("answer", "")}
             revealed = [mapping[r] for r in o.get("revealed", []) if r in mapping]
-            state["turns"].append({"question": q, "answer": str(o.get("answer", "")).strip(), "revealed": revealed,
-                                   "asker": {k: v for k, v in reply.items() if k not in ("action", "question")}})
+            turn = {"question": q, "answer": str(o.get("answer", "")).strip(), "revealed": revealed,
+                    "asker": {k: v for k, v in reply.items() if k not in ("action", "question")}}
+            if review is not None:
+                turn["check"] = review
+            state["turns"].append(turn)
             continue
         opt = str(reply.get("option", "")).strip()
         state["decision"] = {"option": opt if opt in option_ids else None, "reason": reply.get("reason", ""),
@@ -169,6 +196,7 @@ def score_states(states: list[dict], cases: dict[str, dict]) -> dict:
             "questions": sum(len(s["turns"]) for s in ss) / len(ss),
             "crux_found": mean(crux_found), "twin_asked": mean(twins_hit),
             "no_decision": sum(s["decision"]["option"] is None for s in ss),
+            "rejected": sum(1 for s in ss for t in s["turns"] if t.get("check") and not t["check"].get("ok", True)),
             "unlabelled": len({s["case_id"] for s in ss if "null_correct" not in cases[s["case_id"]]}),
         }
     return table
@@ -188,6 +216,13 @@ def main() -> None:
     st.add_argument("--budget", type=int, default=DEFAULT_BUDGET)
     st.add_argument("--backend", choices=["api", "cache"], default="api")
     st.add_argument("--dry-run", action="store_true")
+    st.add_argument("--check-oracle", action="store_true",
+                    help="review every simulated-decider answer and regenerate rule-breaking ones (runs stored under <model>+check)")
+    au = sub.add_parser("audit", help="check finished dialogues' decider answers after the fact")
+    au.add_argument("--cases", default="cases/")
+    au.add_argument("--only", nargs="*")
+    au.add_argument("--model", default=DEFAULT_JUDGE, help="checker model")
+    au.add_argument("--backend", choices=["api", "cache"], default="api")
     sc = sub.add_parser("score")
     sc.add_argument("--cases", default="cases/")
     sc.add_argument("--only", nargs="*")
@@ -201,6 +236,31 @@ def main() -> None:
     if args.only:
         cases = [c for c in cases if c["id"] in set(args.only)]
 
+    if args.cmd == "audit":
+        llm = cached_call if args.backend == "cache" else call_claude
+        by_id = {c["id"]: c for c in cases}
+        total = bad = pending = 0
+        problems = []
+        for s in load_states(by_id):
+            case = by_id[s["case_id"]]
+            _, mapping = neutral(case, s["world"])
+            back = {v: k for k, v in mapping.items()}
+            for i, t in enumerate(s["turns"]):
+                try:
+                    r = extract_json(llm(check_prompt(case, s["world"], s["turns"][:i], t["question"], t["answer"],
+                                                      [back[x] for x in t["revealed"]]), args.model, max_tokens=400))
+                except Pending:
+                    pending += 1
+                    continue
+                total += 1
+                if not r.get("ok", True):
+                    bad += 1
+                    problems.append((s["arm"], s["case_id"], s["world"], i + 1, r.get("problem", "")))
+        print(f"{total} answers checked, {bad} broke a rule, {pending} waiting for replies")
+        for p in problems:
+            print("  ", *p)
+        return
+
     if args.cmd == "score":
         table = score_states(load_states({c["id"]: c for c in cases}), {c["id"]: c for c in cases})
         print(f"{'arm':4} {'model':16} {'oracle':16} {'k':>2} {'n':>4} {'flip':>6} {'null':>6} {'balanced':>9} "
@@ -209,22 +269,25 @@ def main() -> None:
             print(f"{arm:4} {model:16} {oracle:16} {budget:>2} {r['n']:>4} {r['acc_flip']:>6.1f} {r['acc_null']:>6.1f} "
                   f"{r['balanced']:>9.1f} {r['questions']:>9.2f} {r['crux_found']:>10.1f} {r['twin_asked']:>10.1f}"
                   + (f"  ({r['no_decision']} without a valid decision)" if r["no_decision"] else "")
-                  + (f"  ({r['unlabelled']} cases without null_correct)" if r["unlabelled"] else ""))
+                  + (f"  ({r['unlabelled']} cases without null_correct)" if r["unlabelled"] else "")
+                  + (f"  ({r['rejected']} decider answers rejected and redone)" if r["rejected"] else ""))
         print("(accuracy in %, balanced = mean of flip and null; questions = mean asked; "
               "crux_found = share of cruxes revealed in the flip world)")
         return
 
     cases = [c for c in cases if c.get("benchmark") == "v1"]
     llm = cached_call if args.backend == "cache" else call_claude
-    model = "mock" if args.dry_run else slug(args.model)
+    model = ("mock" if args.dry_run else slug(args.model)) + ("+check" if args.check_oracle else "")
     oracle_model = "mock" if args.dry_run else slug(args.oracle_model)
     done = pending = failed = 0
     for case in cases:
         if args.dry_run:
             ask, answer = mock_calls(case)
+            check = (lambda p, mt: '{"ok": true, "problem": ""}') if args.check_oracle else None
         else:
             ask = lambda p, mt: llm(p, args.model, max_tokens=mt)
             answer = lambda p, mt: llm(p, args.oracle_model, max_tokens=mt)
+            check = (lambda p, mt: llm(p, args.oracle_model, max_tokens=mt)) if args.check_oracle else None
         for world in WORLDS:
             if correct_option(case, world) is None:
                 continue  # no clear answer in this world
@@ -235,7 +298,7 @@ def main() -> None:
                 done += 1
                 continue
             try:
-                advance(case, state, ask, answer)
+                advance(case, state, ask, answer, check)
                 done += 1
             except Pending:
                 pending += 1

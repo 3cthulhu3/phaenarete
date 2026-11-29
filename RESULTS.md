@@ -122,3 +122,24 @@ The 20 one-shot test judgments were judged a second time by a fresh judge agent,
 - Same set of revealed facts within the first 3 questions: 95% of prompts; within 5 and 10: 90%.
 
 This measures self-consistency only. Agreement with human labels, and with a judge from another model family, is still unmeasured.
+
+## 2026-11-29 · Null-world labels
+
+Every v1 case now has an explicit answer for the null world ([null_label.py](null_label.py)). A labeller model (Opus-class) sees the decision, the twins as true facts and the cruxes as checked and ruled out, and names the better option or says "unclear". A case gets `null_correct` when the labeller is at least fairly sure (confidence 3 of 5) and its answer differs from the flip world's; otherwise the case is left out of the null world, since it cannot show whether asking helped. Labels for frozen sets live in `*.labels.json` files so the frozen files and their hashes stay unchanged.
+
+- Development set: 9 of 14 cases keep a null world. Test set: 8 of 10. One of the two test cases dropped is the case behind the two defensible-precaution misses above; the labeller judged the other unclear as well.
+- Rescored test set (budget 3): i0 balanced 88.8 (flip 90, null 87.5), i1 93.8 (flip 100, null 87.5). The conclusion is unchanged: the difference is inside the noise.
+
+## 2026-11-29 · Simulated decider audit
+
+A checker prompt ([prompts/interactive/oracle_check.txt](prompts/interactive/oracle_check.txt)) reviews each decider answer against its four rules. `interactive.py audit` applies it to finished dialogues; `step --check-oracle` applies it during a run and regenerates rule-breaking answers once.
+
+- Test-set dialogues: 73 answers checked, 4 broke a rule (5%). All four are in one case's null world, where the decider confirmed or strengthened the alarming reading the context describes (rule 3). Future runs use `--check-oracle`.
+
+## 2026-11-29 · Test set v2 frozen
+
+Thirteen cases adapted from public reports and postmortems, kept private in `cases/private/test2/`, written to the lessons above: the visible context gives someone's impression ("the team lead says the flags fall back safely"), and the crux is the source behind that impression, which the context does not name. Domains: 4 technical (2026 incident postmortems), 1 public procurement, 2 consumer purchases, 1 education, 1 housing, 1 career, 3 maritime operations. Every case has an explicit `null_correct`; an independent labeller agreed on 12 of 13, and the disagreement was set to null before freezing.
+
+SHA-256 of `test2-1.json` followed by `test2-2.json`:
+
+`e08ed6f4a362dcca66a5370665b6a8da8cea95198ef8d513774d6cee1e8f29d9`

@@ -79,6 +79,16 @@ class InteractiveTest(unittest.TestCase):
         self.assertEqual(s["turns"][0]["revealed"], ["c2"])
         self.assertEqual(s["decision"]["option"], "B")
 
+    def test_check_rejects_and_regenerates(self):
+        ask = lambda p, mt: (json.dumps({"action": "ask", "question": "q?"}) if "You have 1" in p
+                             else json.dumps({"action": "decide", "option": "A"}))
+        answer = lambda p, mt: json.dumps({"answer": "second" if "was rejected" in p else "first", "revealed": []})
+        check = lambda p, mt: json.dumps({"ok": False, "problem": "rule 3"})
+        s = it.advance(self.case, it.new_state(self.case, "i0", "m", "o", "null", 1), ask, answer, check)
+        self.assertEqual(s["turns"][0]["answer"], "second")
+        self.assertEqual(s["turns"][0]["check"]["rejected_answer"], "first")
+        self.assertIn("rule 3", it.oracle_prompt(self.case, "null", [], "q?", "rule 3"))
+
     def test_invalid_option_recorded_as_none(self):
         ask = lambda p, mt: json.dumps({"action": "decide", "option": "Z"})
         s = it.advance(self.case, it.new_state(self.case, "i0", "m", "o", "null", 3), ask, None)

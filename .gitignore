@@ -2,6 +2,7 @@ __pycache__/
 runs/*/mock/
 judgments/*/mock/
 runs/interactive/*/mock/
+runs/interactive/*/mock+check/
 .env
 
 # Human-written cases from real decisions: never commit, never publish.

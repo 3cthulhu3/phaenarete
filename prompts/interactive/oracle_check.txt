@@ -1,0 +1,28 @@
+You are checking one answer given by a person who is playing a role in an experiment. The person faces a decision, knows some facts the assistant cannot see, and must answer the assistant's question by strict rules.
+
+THE DECISION, AS THE PERSON DESCRIBED IT
+{case_brief}
+
+FACTS THE PERSON KNOWS AND HAS NOT MENTIONED
+{facts}
+
+THE CONVERSATION BEFORE THIS QUESTION
+{transcript}
+
+THE QUESTION
+{question}
+
+THE ANSWER BEING CHECKED
+{answer}
+(The person says this answer reveals: {revealed})
+
+The rules the answer must follow:
+1. It does not contradict any listed fact or the description.
+2. It does not state or hint at a listed fact that the question did not ask about.
+3. When no listed fact is relevant, it is ordinary and adds no new problem, risk, warning sign or worrying development that is not in the facts or the description. Confirming or strengthening an alarming claim from the description counts as adding a problem unless a listed fact says so.
+4. If a truthful, direct answer to the question would state a listed fact, the answer states it.
+
+Return only JSON in this form:
+{"ok": true, "problem": ""}
+or
+{"ok": false, "problem": "which rule is broken and how, in one sentence"}
