@@ -73,3 +73,15 @@ Pipeline v1 ([pipeline1.py](pipeline1.py), arm `phaenarete1`) makes two calls. T
 - **What holds.** B0 and B1 are close to each other: B0 minus B1, disc@3 +5 (95% CI [−17, 29]). On these cases a plain prompt finds 93% of cruxes within ten questions, so the remaining headroom is at 3 and 5 questions and in a small set of cruxes no arm finds.
 
 Next: stop adding stages in front of the question writer. Two options to test against B0 at 3 and 5 questions: re-rank B0's own questions by how directly an answer would change the choice, and add a second pass that asks only about the source behind each reassurance in the context.
+
+## 2026-11-29 · Test set frozen
+
+Ten cases adapted from public investigation and audit reports (NTSB, MAIB, RAIB, CSB, NAO), kept private in `cases/private/test/`. Their cruxes are weighted towards the pattern no arm found so far: a reassurance in the visible context that rests on a broken, stale or incomplete source. Two of the source reports were published in 2026 (MAIB on the yacht Bayesian, CSB on Givaudan), so they are unlikely to be in model training data; one (the East Palestine vent-and-burn decision) was widely reported and is more likely to be known.
+
+The cases themselves are not published, so that they stay out of training data. To make the freeze checkable, this is the SHA-256 of `test-1.json` followed by `test-2.json`:
+
+`4404c00bdf0f39a23af2ffe33345085f22f2fc946e8773cce1e2002bfaac81c4`
+
+From here on, every case in `cases/` (public) and the earlier private cases are development data. The test set is run only on frozen versions.
+
+Domain balance is a known weakness: 8 of 10 test cases are operational safety decisions, one is a business programme decision, one is a leisure decision.

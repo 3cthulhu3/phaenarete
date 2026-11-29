@@ -25,7 +25,7 @@ CASES.md             how to write a case (rules for v1)
 cases/seed.json      12 synthetic v0 seed cases
 cases/v1/            v1 synthetic cases, including 4 held out from pipeline v1 design
 cases/TEMPLATE.json  starting point for a new case
-cases/private/       cases adapted from real accounts, and the test set (git-ignored)
+cases/private/       cases adapted from real accounts; cases/private/test/ is the frozen test set (git-ignored)
 prompts/b0.txt       plain baseline: "10 most important questions"
 prompts/b1.txt       same, with a taxonomy of question types in the prompt
 prompts/judge.txt    judge prompt (sees hidden facts under neutral ids)
