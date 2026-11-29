@@ -12,11 +12,11 @@ Two pipeline designs have lost to a single plain prompt ("the 10 most important 
 
 What has held up so far:
 - **Twins work.** Plausible zero-value facts make discrimination measurable: arms do ask about them (twin rate 10–17% at five questions).
-- **What makes a crux hard is indirection.** When the context states a reassurance and its source, models check the source with their first question. The cruxes no arm finds sit one step further away, such as a broken instrument behind someone's impression.
+- **What makes a crux hard is being outside the frame.** When the context states a reassurance, models question its source with their first questions, whether the source is named or only implied by someone's impression. The cruxes no arm finds are about topics the context does not raise at all, such as an institution's survival in a decision framed as a cost comparison.
 - **Adding stages in front of the question writer has hurt.** v0 spread questions over a quota of question types; v1's premortem turned questions into mitigation of the leaning option instead of tests of the choice.
-- **Interactive Crux works as a harness, but does not yet separate systems.** On the test set a plain asker reaches 85% balanced accuracy and a crux-seeking asker 90%, a difference well inside the noise of 10 cases. The judge agrees with itself (kappa 0.92); its agreement with people is unmeasured.
+- **Interactive Crux works, and hints at where asking style matters.** On both test sets a crux-seeking asker (i1) scores higher than a plain one (i0), 88 to 80 balanced on test set v2, mostly because i0 abandons the leaning option after one unremarkable answer. Across both sets the difference is 4 dialogues to 1, not yet significant. The judge agrees with itself (kappa 0.92); its agreement with people is unmeasured.
 
-Next: run test set v2 (one-shot and interactive, budgets 3 and 5, with the decider check on), and compare the judge with human labels on a sample of 40 question-fact pairs.
+Next: cases with cruxes outside the frame, more cases so differences of this size can be tested, and a comparison of the judge with human labels on 40 question-fact pairs.
 
 ## Layout
 

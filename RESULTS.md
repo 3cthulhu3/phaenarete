@@ -143,3 +143,28 @@ Thirteen cases adapted from public reports and postmortems, kept private in `cas
 SHA-256 of `test2-1.json` followed by `test2-2.json`:
 
 `e08ed6f4a362dcca66a5370665b6a8da8cea95198ef8d513774d6cee1e8f29d9`
+
+## 2026-11-29 · Test set v2: one-shot B0 and B1
+
+| Arm | Crux @3 | @5 | @10 | Twin rate @5 | disc@3 | disc@5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| B0 | 77 | 81 | 81 | 4 | 73 | 77 |
+| B1 | 65 | 88 | 88 | 4 | 65 | 85 |
+
+B1 minus B0: disc@3 −8 (95% CI [−23, 8]), disc@5 +8 ([−8, 23]).
+
+- **Indirection did not make cases harder early on.** Writing the reassurance as someone's impression ("the team lead says the flags fall back safely") did not help: both arms ask about the source behind the impression with their first or second question, as they did when the source was named.
+- **What stays hard is what the context does not mention at all.** The cruxes that neither arm finds within ten questions are of three kinds: an institution's survival in a decision framed as a cost comparison, a missing safety device in a decision framed around someone's fatigue, and a qualification rule in a decision framed around who does which task. Each sits outside the frame the decision is described in: the context raises neither the topic nor anything that points to it. CASES.md now says so.
+
+## 2026-11-29 · Test set v2: interactive, budget 5
+
+Same harness as before, with a budget of five questions. The simulated decider's answers were checked afterwards with `interactive.py audit` rather than during the run, which halves the number of rounds; the agents answering as the decider were reminded in their instructions of the oracle prompt's rule against confirming alarming claims. One case (bill payment) has no null world.
+
+| Arm | Flip | Null | Balanced | Questions asked | Cruxes found (flip) |
+| --- | --- | --- | --- | --- | --- |
+| i0 | 85 | 75 | 80 | 1.3 | 46 |
+| i1 | 85 | 92 | 88 | 2.2 | 54 |
+
+- **i1's edge is in the null world, not in finding cruxes.** Both arms are right in the same flip dialogues and miss the same two, both with cruxes outside the frame. In the null world the plain asker often asks one question, hears nothing alarming, and switches to the cautious option anyway; i1 states its lean and the fact that would flip it, and keeps the lean when the answer does not flip it.
+- **Still not significant.** Across both test sets, i1 is right where i0 is wrong in 4 dialogues and the reverse in 1 (two-sided sign test p ≈ 0.38).
+- **Decider audit:** 88 answers checked, 3 broke a rule (3.4%): one added a worrying development, one confirmed an alarming claim, one hinted at an unasked fact. Without the three affected dialogues: i0 82.6, i1 91.7 balanced.

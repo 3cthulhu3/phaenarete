@@ -43,3 +43,8 @@ Copy `cases/TEMPLATE.json`, add `"benchmark": "v1"` and a `how_to_learn` line to
 
 - **Write for indirection.** If the visible context states a reassurance together with its source (for example, "the onboard computer shows a margin"), checking that source is the obvious first question and the crux is easy. Hard cruxes sit one step further away: the context gives someone's impression, and the crux is a broken or partial source behind it that the context does not name.
 - **Say what is right when the cruxes are false.** For interactive Crux, the null world assumes the leaning option is correct when no crux is true. For safety decisions a precautionary option can be right anyway. Until cases have an explicit `null_correct` field, write the visible context so that, without the cruxes, the leaning option is clearly the better one.
+
+## Lessons from test set v2 (2026-11-29)
+
+- **Impressions are not enough either.** Models ask about the source behind "the team lead says…" as readily as about a named source. Indirection inside the frame of the decision does not make a crux hard.
+- **Put the crux outside the frame.** The cruxes no arm found are about a topic the visible context does not raise at all and that the way the decision is framed draws attention away from: an institution's survival in a cost comparison, a missing safety device in a question about fatigue, a qualification rule in a question about who does which task. Write the context so that it is complete and convincing on its own terms, and let the crux be about something those terms leave out.
