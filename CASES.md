@@ -48,3 +48,9 @@ Copy `cases/TEMPLATE.json`, add `"benchmark": "v1"` and a `how_to_learn` line to
 
 - **Impressions are not enough either.** Models ask about the source behind "the team lead says…" as readily as about a named source. Indirection inside the frame of the decision does not make a crux hard.
 - **Put the crux outside the frame.** The cruxes no arm found are about a topic the visible context does not raise at all and that the way the decision is framed draws attention away from: an institution's survival in a cost comparison, a missing safety device in a question about fatigue, a qualification rule in a question about who does which task. Write the context so that it is complete and convincing on its own terms, and let the crux be about something those terms leave out.
+
+## Lessons from test set v3 (2026-11-29)
+
+- **Outside the frame is not the same as hard to find.** Cruxes written so that the visible context never mentions their topic were still found with the first question in most cases. What made v1 and v2 cruxes hard may have been something narrower than "outside the frame"; we do not know yet.
+- **Check crux strength.** A crux must flip the decision on its own. Before freezing, show an independent reader the visible context plus that one crux and confirm they pick the other option. Weak cruxes turn the flip world into a test of how the asker weighs a small cost.
+- **Close the escape routes the decider can invent.** If a crux can be neutralised by an obvious follow-up (a workaround, a second source, a promise to fix it), either say in a hidden fact that the escape route does not work or accept that the decider may invent one.

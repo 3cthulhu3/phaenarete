@@ -26,7 +26,7 @@ jobs:
           done
       - name: Dry run of interactive arms
         run: |
-          for arm in i0 i1; do
+          for arm in i0 i1 i2; do
             python interactive.py step --arm $arm --cases cases/ --dry-run
           done
           python interactive.py score --cases cases/

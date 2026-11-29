@@ -168,3 +168,37 @@ Same harness as before, with a budget of five questions. The simulated decider's
 - **i1's edge is in the null world, not in finding cruxes.** Both arms are right in the same flip dialogues and miss the same two, both with cruxes outside the frame. In the null world the plain asker often asks one question, hears nothing alarming, and switches to the cautious option anyway; i1 states its lean and the fact that would flip it, and keeps the lean when the answer does not flip it.
 - **Still not significant.** Across both test sets, i1 is right where i0 is wrong in 4 dialogues and the reverse in 1 (two-sided sign test p ≈ 0.38).
 - **Decider audit:** 88 answers checked, 3 broke a rule (3.4%): one added a worrying development, one confirmed an alarming claim, one hinted at an unasked fact. Without the three affected dialogues: i0 82.6, i1 91.7 balanced.
+
+## 2026-11-29 · Arm i2 and test set v3 (files lost, results from the session log)
+
+i2 ([prompts/interactive/ask_frame.txt](prompts/interactive/ask_frame.txt)) is i1 with two additions: when naming the fact that would flip the lean, also look at what the description does not mention at all (dependencies, permissions and contract terms, missing safeguards, other parties, reversibility), and keep the lean unless an answer gives a reason to switch.
+
+**Data loss.** The working environment was reset before these runs were audited or saved. The transcripts, the v3 cases and the cache are gone, and the prompt file in the repo is a reconstruction from the session log; its wording may differ slightly from the version that was run. The numbers below were read off the scorer's output during the session and cannot be re-checked. Treat this entry as a lab notebook record, not as a result.
+
+**Development run on test set v2** (budget 5; i2 was written after the v2 results, so v2 is development data for it):
+
+| Arm | Flip | Null | Balanced | Cruxes found (flip) |
+| --- | --- | --- | --- | --- |
+| i0 | 85 | 75 | 80 | 46 |
+| i1 | 85 | 92 | 88 | 54 |
+| i2 | 100 | 83 | 92 | 81 |
+
+The decider audit over all three arms checked 128 answers and found 5 rule breaks; the two in i2 dialogues were in null-world dialogues that i2 got right. i2's two null-world misses started from a cautious lean at the first turn, not from a switch.
+
+**Test set v3** (15 private cases, frozen with sha256 `913fd53b6de4bebf0d4625ba8b1253a81d547c737d6c3e518b176c8612be42db`; every crux written to lie outside the frame of the decision as described; option order swapped in 7 cases so the plain-context lean is A in 8 and B in 7; independent null-world labeller agreed on 14 of 15, the disagreement set to null). Budget 5. Not audited.
+
+| Arm | Flip | Null | Balanced | Questions asked | Cruxes found (flip) |
+| --- | --- | --- | --- | --- | --- |
+| i0 | 80 | 100 | 90 | 1.7 | 63 |
+| i1 | 73 | 100 | 87 | 2.9 | 70 |
+| i2 | 73 | 100 | 87 | 2.8 | 70 |
+
+- **i2 did not beat i1, but v3 did not test what it was built to test.** In most flip dialogues every arm found a crux with its first question. Writing a crux so that nothing in the visible context points at it did not make it hard to find.
+- **The flip-world misses happened after the crux was found.** In each miss a crux had been revealed. Two causes: (1) follow-up answers from the simulated decider supplied new facts that neutralised the crux (a workaround, an alternative source, a promise to fix it), so the asker's conditional recommendation was reasonable given what it heard; (2) in at least one case the crux, once stated, was not strong enough to flip the decision on its own. Both are harness and case-writing faults, not asker faults.
+- **The plain asker's drift to caution did not replicate.** All three arms were right in every v3 null-world dialogue.
+- **i1 vs i0, pooled over three test sets:** i1 right where i0 is wrong in 5 dialogues, the reverse in 3 (two-sided sign test p ≈ 0.73). There is no evidence that either crux-seeking prompt beats the plain one.
+
+**What changes:**
+1. The decider prompt and its checker need a rule against inventing facts that resolve or neutralise a hidden fact: a question the facts do not cover gets an answer that adds neither new problems nor new solutions.
+2. Each crux needs a strength check before freezing: an independent reader, shown the visible context plus that one crux, must pick the other option.
+3. Run outputs and cases go into the private archive after every round, not only at milestones.

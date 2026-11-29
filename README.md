@@ -8,15 +8,16 @@ Phaenarete finds the questions worth answering before a decision. The name is So
 
 ## Where it stands
 
-Two pipeline designs have lost to a single plain prompt ("the 10 most important questions before I decide"). On 14 development cases the plain prompt reveals 93% of cruxes within ten questions; pipeline v1 reveals 68%. Two private test sets are frozen (their hashes are in RESULTS.md): 10 cases from public investigation reports, and 13 written for indirection across eight domains. An interactive version of Crux exists, with explicit null-world answers and a check on the simulated decider. The full record, with confidence intervals and error analysis, is in [RESULTS.md](RESULTS.md).
+Two pipeline designs have lost to a single plain prompt ("the 10 most important questions before I decide"). On 14 development cases the plain prompt reveals 93% of cruxes within ten questions; pipeline v1 reveals 68%. Three private test sets have been frozen (their hashes are in RESULTS.md): 10 cases from public investigation reports, 13 written for indirection across eight domains, and 15 with every crux outside the decision's frame (lost in a workspace reset; its results are recorded but cannot be re-checked). An interactive version of Crux exists, with explicit null-world answers and a check on the simulated decider. The full record, with confidence intervals and error analysis, is in [RESULTS.md](RESULTS.md).
 
 What has held up so far:
 - **Twins work.** Plausible zero-value facts make discrimination measurable: arms do ask about them (twin rate 10–17% at five questions).
-- **What makes a crux hard is being outside the frame.** When the context states a reassurance, models question its source with their first questions, whether the source is named or only implied by someone's impression. The cruxes no arm finds are about topics the context does not raise at all, such as an institution's survival in a decision framed as a cost comparison.
+- **Being outside the frame is not enough to make a crux hard.** When the context states a reassurance, models question its source with their first questions. The cruxes no arm found in test sets v1 and v2 were about topics the context did not raise at all; but in test set v3, written so that every crux lay outside the frame, most cruxes were found with the first question. What makes a crux hard is still an open question.
 - **Adding stages in front of the question writer has hurt.** v0 spread questions over a quota of question types; v1's premortem turned questions into mitigation of the leaning option instead of tests of the choice.
-- **Interactive Crux works, and hints at where asking style matters.** On both test sets a crux-seeking asker (i1) scores higher than a plain one (i0), 88 to 80 balanced on test set v2, mostly because i0 abandons the leaning option after one unremarkable answer. Across both sets the difference is 4 dialogues to 1, not yet significant. The judge agrees with itself (kappa 0.92); its agreement with people is unmeasured.
+- **No asking style has a demonstrated edge.** A crux-seeking asker (i1) beat a plain one (i0) on test sets v1 and v2, mostly because i0 abandoned the leaning option after one unremarkable answer; on v3 that drift did not recur and i0 scored slightly higher. Pooled over three sets the difference is 5 dialogues to 3 (p ≈ 0.73). A third asker (i2) told to look outside the decision's framing did no better than i1 on v3. The judge agrees with itself (kappa 0.92); its agreement with people is unmeasured.
+- **The simulated decider is the weakest link.** It can invent follow-up facts that neutralise a crux, and v3's misses came from that and from cruxes too weak to flip the decision on their own.
 
-Next: cases with cruxes outside the frame, more cases so differences of this size can be tested, and a comparison of the judge with human labels on 40 question-fact pairs.
+Next: a decider rule against inventing facts that resolve a hidden fact, a crux-strength check before freezing, a larger test set so differences of this size can be tested, and a comparison of the judge with human labels on 40 question-fact pairs.
 
 ## Layout
 

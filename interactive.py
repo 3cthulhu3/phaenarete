@@ -35,7 +35,7 @@ from collections import Counter
 from common import (DEFAULT_GENERATOR, DEFAULT_JUDGE, ROOT, Pending, cached_call, call_claude, case_brief,
                     extract_json, fill, is_private, load_cases, load_labels, load_prompt, run_root, slug, write_json)
 
-ARMS = {"i0": "interactive/ask_plain", "i1": "interactive/ask_crux"}
+ARMS = {"i0": "interactive/ask_plain", "i1": "interactive/ask_crux", "i2": "interactive/ask_frame"}
 WORLDS = ("flip", "null")
 DEFAULT_BUDGET = 3
 
