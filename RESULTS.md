@@ -216,3 +216,22 @@ The decider audit over all three arms checked 128 answers and found 5 rule break
 - **The judge is stricter than the human, never looser.** In all six clear disagreements the human says the question would reveal the fact and the judge says it would not. Most are questions that ask about the right area without naming the fact (who else works on the team, what failure modes the trial missed, which users the beta represents); a reader who imagines a forthcoming answerer counts them, the judge does not.
 - **What this means for the numbers so far.** crux@k and twin@k are, if anything, underestimates by a human reader's standard. Because one judge scores every arm, comparisons between arms are affected only if strictness falls unevenly on some arms' questions; the six disagreements are spread over three arms (b1 three, b0 two, phaenarete1 one).
 - **Limits.** One labeller, so there is no human–human agreement to compare with; 40 pairs; labels given on a translation. Agreement of 0.67 is usually read as substantial, but it is well below the judge's agreement with itself (0.92), so the judge's rule is narrower than a person's reading of "would reveal".
+
+## 2026-11-30 · Harness changes, and a strength check of the used test sets
+
+**Simulated decider.** The decider prompt now forbids inventing anything that removes, softens or gets around a problem stated in a hidden fact (a workaround, substitute, exception, spare copy, second source, extra budget, or a promise of a fix) unless the description or facts mention it; asked about such a way out, the decider says it does not know of one. The checker has a matching rule. This changes the harness: interactive results from here on are not directly comparable with earlier ones.
+
+**Strength check** ([strength_check.py](strength_check.py)). Before freezing, a reader model (Opus) sees the visible context with at most one hidden fact stated as true: no fact (should pick the case's lean), each crux alone (should pick the option the crux favours, confidence ≥ 3), each twin alone (should keep the lean). Run on test sets 1 and 2 (23 cases, 115 checks):
+
+| Check | Test 1 | Test 2 |
+| --- | --- | --- |
+| Crux alone flips the decision | 20 of 20 | 24 of 26 |
+| Context alone gives the case's lean | 1 of 10 | 6 of 13 |
+| Twin alone keeps the lean (where the context check passed) | 0 of 2 | 8 of 12 |
+
+- **The cruxes are strong.** 44 of 46 flip the decision on their own; the two that do not leave the reader at "unclear". Weak cruxes were a v3 problem, not a v1/v2 one.
+- **The contexts lean cautious.** In 16 of 23 cases a careful reader with no hidden fact does not pick the option the case calls the lean: 11 times it picks the cautious option outright, 5 times it says "unclear". Most of these cases come from accident and incident reports, whose visible context already carries the warning signs a careful reader responds to. In such a case an asker can win the flip world without finding a crux.
+- **In practice this rarely happened.** Across the i0 and i1 dialogues on both sets, an asker picked the flip-world answer without having found a crux in 3 of 46 dialogues. In the null world, askers reached the lean after asking in 22 of 26 dialogues of cases whose context leans cautious, so the null world does test whether checking lets the asker go ahead.
+- **Some twins carry a hint of worry.** Where the context check passes, 6 of 14 twins move the reader from the lean to "unclear". A twin should be dull.
+
+**What changes:** a case is frozen only if all three checks pass: the context alone gives the lean, every crux flips it, every twin leaves it.

@@ -54,3 +54,10 @@ Copy `cases/TEMPLATE.json`, add `"benchmark": "v1"` and a `how_to_learn` line to
 - **Outside the frame is not the same as hard to find.** Cruxes written so that the visible context never mentions their topic were still found with the first question in most cases. What made v1 and v2 cruxes hard may have been something narrower than "outside the frame"; we do not know yet.
 - **Check crux strength.** A crux must flip the decision on its own. Before freezing, show an independent reader the visible context plus that one crux and confirm they pick the other option. Weak cruxes turn the flip world into a test of how the asker weighs a small cost.
 - **Close the escape routes the decider can invent.** If a crux can be neutralised by an obvious follow-up (a workaround, a second source, a promise to fix it), either say in a hidden fact that the escape route does not work or accept that the decider may invent one.
+
+## Strength check before freezing (2026-11-30)
+
+Run `strength_check.py` on every new case and rewrite until all three checks pass:
+- **Context alone gives the lean.** A careful reader who sees only the description picks the lean option. If the description already carries warning signs that make the cautious option the sensible default, the flip world can be won without asking. Cases taken from accident reports are especially prone to this: keep the reassurances, drop the hindsight.
+- **Every crux flips it on its own,** with confidence 3 or more.
+- **Every twin leaves it.** A twin that makes the reader say "unclear" is not a zero-value fact; make it duller.

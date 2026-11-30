@@ -17,7 +17,9 @@ What has held up so far:
 - **No asking style has a demonstrated edge.** A crux-seeking asker (i1) beat a plain one (i0) on test sets v1 and v2, mostly because i0 abandoned the leaning option after one unremarkable answer; on v3 that drift did not recur and i0 scored slightly higher. Pooled over three sets the difference is 5 dialogues to 3 (p ≈ 0.73). A third asker (i2) told to look outside the decision's framing did no better than i1 on v3. The judge agrees with itself (kappa 0.92) and with one human labeller on 40 pairs (kappa 0.67); where they differ the judge is always the stricter, so crux rates are if anything underestimates.
 - **The simulated decider is the weakest link.** It can invent follow-up facts that neutralise a crux, and v3's misses came from that and from cruxes too weak to flip the decision on their own.
 
-Next: a decider rule against inventing facts that resolve a hidden fact, a crux-strength check before freezing, a larger test set so differences of this size can be tested, and more human labellers so the judge can be compared with agreement between people.
+A strength check now runs before freezing: on the used test sets the cruxes are strong (44 of 46 flip the decision alone), but in 16 of 23 cases the visible context alone already leans to the cautious option, so new cases must pass a context check too. The simulated decider may no longer invent a way around a stated problem.
+
+Next: a larger test set so differences of this size can be tested, and more human labellers so the judge can be compared with agreement between people.
 
 ## Layout
 
