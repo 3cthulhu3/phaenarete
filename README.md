@@ -14,10 +14,10 @@ What has held up so far:
 - **Twins work.** Plausible zero-value facts make discrimination measurable: arms do ask about them (twin rate 10–17% at five questions).
 - **Being outside the frame is not enough to make a crux hard.** When the context states a reassurance, models question its source with their first questions. The cruxes no arm found in test sets v1 and v2 were about topics the context did not raise at all; but in test set v3, written so that every crux lay outside the frame, most cruxes were found with the first question. What makes a crux hard is still an open question.
 - **Adding stages in front of the question writer has hurt.** v0 spread questions over a quota of question types; v1's premortem turned questions into mitigation of the leaning option instead of tests of the choice.
-- **No asking style has a demonstrated edge.** A crux-seeking asker (i1) beat a plain one (i0) on test sets v1 and v2, mostly because i0 abandoned the leaning option after one unremarkable answer; on v3 that drift did not recur and i0 scored slightly higher. Pooled over three sets the difference is 5 dialogues to 3 (p ≈ 0.73). A third asker (i2) told to look outside the decision's framing did no better than i1 on v3. The judge agrees with itself (kappa 0.92); its agreement with people is unmeasured.
+- **No asking style has a demonstrated edge.** A crux-seeking asker (i1) beat a plain one (i0) on test sets v1 and v2, mostly because i0 abandoned the leaning option after one unremarkable answer; on v3 that drift did not recur and i0 scored slightly higher. Pooled over three sets the difference is 5 dialogues to 3 (p ≈ 0.73). A third asker (i2) told to look outside the decision's framing did no better than i1 on v3. The judge agrees with itself (kappa 0.92) and with one human labeller on 40 pairs (kappa 0.67); where they differ the judge is always the stricter, so crux rates are if anything underestimates.
 - **The simulated decider is the weakest link.** It can invent follow-up facts that neutralise a crux, and v3's misses came from that and from cruxes too weak to flip the decision on their own.
 
-Next: a decider rule against inventing facts that resolve a hidden fact, a crux-strength check before freezing, a larger test set so differences of this size can be tested, and a comparison of the judge with human labels on 40 question-fact pairs.
+Next: a decider rule against inventing facts that resolve a hidden fact, a crux-strength check before freezing, a larger test set so differences of this size can be tested, and more human labellers so the judge can be compared with agreement between people.
 
 ## Layout
 
@@ -92,7 +92,7 @@ On Windows PowerShell: set the key with `$env:ANTHROPIC_API_KEY="..."` and use `
 ## Known limits
 
 - The interactive null world uses the leaning option as the right answer, which is not always right (see RESULTS.md).
-- The judge is a model from the same family as the generator. Its consistency and agreement with human labels have not been measured yet.
+- The judge is a model from the same family as the generator. It agrees with itself (kappa 0.92) and with one human labeller on 40 pairs (kappa 0.67, judge stricter); agreement between people, and with a judge from another model family, is unmeasured.
 - 14 to 30 cases give wide confidence intervals; read the CI, not just the mean.
 
 ## License

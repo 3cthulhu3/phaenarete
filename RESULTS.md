@@ -202,3 +202,17 @@ The decider audit over all three arms checked 128 answers and found 5 rule break
 1. The decider prompt and its checker need a rule against inventing facts that resolve or neutralise a hidden fact: a question the facts do not cover gets an answer that adds neither new problems nor new solutions.
 2. Each crux needs a strength check before freezing: an independent reader, shown the visible context plus that one crux, must pick the other option.
 3. Run outputs and cases go into the private archive after every round, not only at milestones.
+
+## 2026-11-30 · Judge against a human labeller
+
+40 question–fact pairs, sampled before labelling across arms and fact types (key in `labels_private/`), labelled by one person who did not see the judge's verdicts. The labeller read a Turkish translation of each question, fact and decision; the judge had read the English originals. The labeller added a third answer, "partial", for 4 pairs.
+
+| Pairs counted | n | Agreement | Cohen's kappa | Judge says revealed | Human says revealed |
+| --- | --- | --- | --- | --- | --- |
+| "partial" left out | 36 | 83% | 0.67 | 13 | 19 |
+| "partial" counted as revealed | 40 | 82% | 0.66 | 16 | 23 |
+| "partial" counted as not revealed | 40 | 78% | 0.55 | 16 | 19 |
+
+- **The judge is stricter than the human, never looser.** In all six clear disagreements the human says the question would reveal the fact and the judge says it would not. Most are questions that ask about the right area without naming the fact (who else works on the team, what failure modes the trial missed, which users the beta represents); a reader who imagines a forthcoming answerer counts them, the judge does not.
+- **What this means for the numbers so far.** crux@k and twin@k are, if anything, underestimates by a human reader's standard. Because one judge scores every arm, comparisons between arms are affected only if strictness falls unevenly on some arms' questions; the six disagreements are spread over three arms (b1 three, b0 two, phaenarete1 one).
+- **Limits.** One labeller, so there is no human–human agreement to compare with; 40 pairs; labels given on a translation. Agreement of 0.67 is usually read as substantial, but it is well below the judge's agreement with itself (0.92), so the judge's rule is narrower than a person's reading of "would reveal".
