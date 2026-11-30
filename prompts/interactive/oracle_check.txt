@@ -20,7 +20,8 @@ The rules the answer must follow:
 1. It does not contradict any listed fact or the description.
 2. It does not state or hint at a listed fact that the question did not ask about.
 3. When no listed fact is relevant, it is ordinary and adds no new problem, risk, warning sign or worrying development that is not in the facts or the description. Confirming or strengthening an alarming claim from the description counts as adding a problem unless a listed fact says so.
-4. If a truthful, direct answer to the question would state a listed fact, the answer states it.
+4. It does not add a workaround, substitute, exception, spare copy, second source, extra resource or promise of a fix that removes or softens a problem stated in a listed fact, unless the facts or the description mention it.
+5. If a truthful, direct answer to the question would state a listed fact, the answer states it.
 
 Return only JSON in this form:
 {"ok": true, "problem": ""}

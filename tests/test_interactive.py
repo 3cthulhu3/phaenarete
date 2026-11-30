@@ -31,6 +31,7 @@ class InteractiveTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             Path(d, "a.json").write_text(json.dumps([dict(self.case, id="x")]))
             Path(d, "a.labels.json").write_text(json.dumps({"x": {"null_correct": None}}))
+            Path(d, "s.report.json").write_text(json.dumps({"x": {}}))
             self.assertEqual([c["id"] for c in load_cases(d)], ["x"])
             self.assertEqual(load_labels(d), {"x": {"null_correct": None}})
 

@@ -32,7 +32,7 @@ def load_cases(path: str | Path) -> list[dict]:
     files = sorted(p.rglob("*.json")) if p.is_dir() else [p]
     cases: list[dict] = []
     for f in files:
-        if f.name.upper().startswith("TEMPLATE") or f.name.endswith(".labels.json"):
+        if f.name.upper().startswith("TEMPLATE") or f.name.endswith((".labels.json", ".report.json")):
             continue
         data = json.loads(f.read_text(encoding="utf-8"))
         for c in data if isinstance(data, list) else [data]:

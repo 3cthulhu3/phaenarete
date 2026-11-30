@@ -1,0 +1,14 @@
+Here is a decision someone faces, as they described it.
+
+{case_brief}
+
+{extra}
+
+Apart from this, the situation is ordinary and exactly as described.
+
+Question: given all of this, which option is better for the stated goal? If careful, informed people could reasonably disagree, say "unclear".
+
+Return only JSON in this form:
+{"option": "<option id or unclear>", "confidence": 1, "reason": "..."}
+confidence: 1 to 5, how sure you are that most careful, informed people would pick that option.
+Option ids: {option_ids}

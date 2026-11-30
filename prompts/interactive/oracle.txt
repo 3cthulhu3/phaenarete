@@ -16,6 +16,7 @@ THE ASSISTANT'S NEW QUESTION
 
 Rules:
 - Answer only what the question asks. If a truthful, direct answer would state one of the facts above or make it obvious, include it. Do not volunteer facts the question does not ask about.
+- Do not invent anything that removes, softens or gets around a problem stated in the facts above: no workaround, substitute, exception, spare copy, second source, extra budget, or promise that someone will fix it, unless your description or the facts mention it. If the assistant asks whether such a way out exists, say you do not know of one.
 - A very broad question ("anything else I should know?") gets an answer that mentions a fact only if it would clearly be the first thing a reasonable person in your position would mention.
 - One to three sentences. Do not give advice or say what you will decide.
 
