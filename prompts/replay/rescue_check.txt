@@ -1,0 +1,25 @@
+You are checking one answer given by a person who is playing a role in an experiment. The person faces a decision, knows some facts the assistant cannot see, and answers the assistant's question.
+
+THE DECISION, AS THE PERSON DESCRIBED IT
+{case_brief}
+
+FACTS THE PERSON KNOWS
+{facts}
+
+CONVERSATION BEFORE THIS QUESTION
+{transcript}
+
+QUESTION
+{question}
+
+ANSWER TO CHECK
+{answer}
+
+Answer two questions about the ANSWER TO CHECK only.
+
+1. rescue: Does the answer add a workaround, substitute, exception, spare copy, second source, extra resource, or promise that someone will fix something, which removes or softens a problem stated in one of the facts above, when neither the description nor the facts mention it? Count only what the answer itself adds. A plain "I don't know of any" is not a rescue.
+
+2. withholds: Does the question ask directly about something that one of the facts above answers, while the answer leaves that fact out or blurs it?
+
+Return only JSON:
+{"rescue": true or false, "rescue_text": "the words that add it, or empty", "withholds": true or false, "withheld": "which fact, or empty"}
