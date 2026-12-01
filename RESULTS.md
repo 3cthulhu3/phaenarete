@@ -205,7 +205,7 @@ The decider audit over all three arms checked 128 answers and found 5 rule break
 
 ## 2026-11-30 · Judge against a human labeller
 
-40 question–fact pairs, sampled before labelling across arms and fact types (key in `labels_private/`), labelled by one person who did not see the judge's verdicts. The labeller read a Turkish translation of each question, fact and decision; the judge had read the English originals. The labeller added a third answer, "partial", for 4 pairs.
+40 question–fact pairs, sampled before labelling across arms and fact types (key in `labels_private/`), labelled by one person who did not see the judge's verdicts. The labeller read a translation of each question, fact and decision into their first language; the judge had read the English originals. The labeller added a third answer, "partial", for 4 pairs.
 
 | Pairs counted | n | Agreement | Cohen's kappa | Judge says revealed | Human says revealed |
 | --- | --- | --- | --- | --- | --- |
