@@ -235,3 +235,17 @@ The decider audit over all three arms checked 128 answers and found 5 rule break
 - **Some twins carry a hint of worry.** Where the context check passes, 6 of 14 twins move the reader from the lean to "unclear". A twin should be dull.
 
 **What changes:** a case is frozen only if all three checks pass: the context alone gives the lean, every crux flips it, every twin leaves it.
+
+## 2026-12-01 · E1: answerer replay (pre-registered)
+
+Pre-registered in [paper/PREREG.md](paper/PREREG.md) before the run. All 65 distinct questions from the flip-world i0 and i1 dialogues on test sets 1 and 2 were answered twice by Opus with the transcript before each question held fixed: once with the decider prompt as of commit `594c988` and once with the current prompt, which forbids rescue inventions. Answers under each prompt were produced by separate agents. A checker (Opus) labelled all 130 answers in random order without being told which prompt produced them. Script: [replay_oracle.py](replay_oracle.py).
+
+| Label | Old prompt | New prompt | Old only | New only | McNemar, one-sided |
+| --- | --- | --- | --- | --- | --- |
+| Rescue invention | 1 of 65 (1.5%, 95% CI 0.3–8.3%) | 1 of 65 (1.5%, 0.3–8.3%) | 1 | 1 | p = 0.75 |
+| Withholds a fact the question asks about | 2 of 65 (3.1%) | 3 of 65 (4.6%) | 2 | 3 | p = 0.81 |
+
+- **H-E1 is not supported.** Rescue inventions are rare under both prompts, and the new rule did not reduce them; the one invention under the new prompt is a follow-up about a planned safety measure, the setting the rule was written for.
+- **This weakens the v3 explanation.** The v3 log attributed several flip-world misses to rescue inventions. In this replay, on other cases and with mostly first questions, inventions occur in about one answer in sixty-five. The v3 transcripts are lost, so the two cannot be reconciled; the v3 claim should be treated as unconfirmed.
+- **The rule did not make the decider more guarded:** withholding stayed at a few percent under both prompts.
+- **Limits.** 65 paired items with very few events, so the test has little power; most questions are first questions, before any crux is out, which is where invention is least likely.
