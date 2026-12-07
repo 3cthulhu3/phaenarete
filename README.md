@@ -20,7 +20,7 @@ What has held up so far:
 
 A strength check now runs before freezing: on the used test sets the cruxes are strong (44 of 46 flip the decision alone), but in 16 of 23 cases the visible context alone already leans to the cautious option, so new cases must pass a context check too. The simulated decider may no longer invent a way around a stated problem.
 
-Work toward a paper is planned in [paper/PLAN.md](paper/PLAN.md); hypotheses for the next test set are pre-registered in [paper/PREREG.md](paper/PREREG.md).
+Work toward a paper is planned in [paper/PLAN.md](paper/PLAN.md); hypotheses for the next test set are pre-registered in [paper/PREREG.md](paper/PREREG.md); the working theory and its predictions are in [paper/THEORY.md](paper/THEORY.md).
 
 Next: a larger test set so differences of this size can be tested, and more human labellers so the judge can be compared with agreement between people.
 

@@ -23,6 +23,10 @@ The name Crux also collides with CruxBench (Piao et al., NeurIPS 2026), which sc
 4. **Knowing the right question is not the same as asking it** (E3 and E4 on v4): the same model lists a crux among its first five questions in 89% of cases but asks any question at all in 24% of conversations; when it does ask, one question finds the crux every time.
 5. **A contrast worth testing:** in one-shot question lists, models here separate cruxes from twins sharply (crux@10 85–93%, twin@5 about 4%), while Ask2Decide reports relevant items disclosed only slightly more often than twins. The metrics differ, so this is a hypothesis for discussion, not a finding.
 
+## Theory
+
+The working theory behind the claims, with predictions recorded before E5, is in [THEORY.md](THEORY.md).
+
 ## Related work to cover
 
 - Clarification and information seeking: QuestBench (Li, Kim and Wang, arXiv 2503.22674), MediQ (Li et al., arXiv 2406.00922), ElicitBench (Joshi et al., AACL 2026), Ask-before-Plan (Zhang et al., 2024), Collaborative Battleship (Grand et al., 2026), OR-Clarify (Ge et al., 2026), Ask2Decide.

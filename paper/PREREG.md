@@ -71,3 +71,4 @@ i1 and i2 against i0 on frozen v4 (budget 5), the null-world rate of ending on t
 - 2026-12-07, clarification. Drafting was done by eight agents (four per stratum, covering the same eight categories) from one brief, `paper/v4_brief.md`, committed before drafting.
 - 2026-12-07, addition. Before the first strength check, option order was swapped (labels only, no text changed) in every second case of each stratum by sorted id, so that the lean is A in half the cases and B in the other half and a reader's position bias cannot help either stratum. This came before E2 was computed.
 - 2026-12-07, clarification. After a rewrite, only the rewritten cases were checked again.
+- 2026-12-07, addition. E5 remains exploratory, but directional predictions for it (i1 and i2 flip-world accuracy at least 60%, null-world accuracy at least 85%) were recorded in `paper/THEORY.md`, section 7, before E5 was run.
