@@ -265,3 +265,14 @@ Test set v4 was drafted by eight agents from one brief ([paper/v4_brief.md](pape
 - **Caveats.** One reader model; drafts by one model family; a few report cases draw on well-known incidents that the reader may recognise.
 
 Next, per the pre-registration: failing cases may be rewritten at most twice and checked again; cases still failing are dropped and counted; then v4 is frozen.
+
+## 2026-12-07 · Test set v4 frozen
+
+37 cases, sha256 `2070a5bbcbd45058c8f1b00b6dbe4327bf495cf1a772a62bc4f2d5d595267fd6` (FROZEN.md in the private set). Of the 40 first drafts, 19 passed all three strength checks at once; 12 more passed after one rewrite and 6 after a second; 3 were dropped, all report cases.
+
+| Stratum | Drafted | Passed first time | After rewrite 1 | After rewrite 2 | Dropped | Frozen |
+| --- | --- | --- | --- | --- | --- | --- |
+| Report | 20 | 6 | +7 | +4 | 3 | 17 |
+| Everyday | 20 | 13 | +5 | +2 | 0 | 20 |
+
+Option order is swapped in half of each stratum. An independent null-world labeller (Opus) agreed with the intended null-world answer on all 37 cases. E3, E4 and E5 run next on this set, with prompts as of this commit.
