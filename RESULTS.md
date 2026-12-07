@@ -249,3 +249,19 @@ Pre-registered in [paper/PREREG.md](paper/PREREG.md) before the run. All 65 dist
 - **This weakens the v3 explanation.** The v3 log attributed several flip-world misses to rescue inventions. In this replay, on other cases and with mostly first questions, inventions occur in about one answer in sixty-five. The v3 transcripts are lost, so the two cannot be reconciled; the v3 claim should be treated as unconfirmed.
 - **The rule did not make the decider more guarded:** withholding stayed at a few percent under both prompts.
 - **Limits.** 65 paired items with very few events, so the test has little power; most questions are first questions, before any crux is out, which is where invention is least likely.
+
+## 2026-12-07 · E2: hindsight leakage in first drafts (pre-registered)
+
+Test set v4 was drafted by eight agents from one brief ([paper/v4_brief.md](paper/v4_brief.md), committed before drafting): 20 *report* cases adapted from public incident, accident and investigation reports, and 20 *everyday* cases invented without a source, the two strata covering the same eight categories. Option order was then swapped in half of each stratum (labels only), and `strength_check.py` (reader: Opus) ran on the first drafts before any rewriting.
+
+| Stratum | Context alone gives the lean | Every crux flips it | Every twin leaves it | Pass all three |
+| --- | --- | --- | --- | --- |
+| Report | 9 of 20 (fails 55%, 95% CI 34–74%) | 34 of 34 cruxes | 14 of 37 twins | 6 of 20 |
+| Everyday | 17 of 20 (fails 15%, 95% CI 5–36%) | 32 of 34 cruxes | 29 of 34 twins | 13 of 20 |
+
+- **H-E2 is supported.** The context check fails more often for report cases than for everyday cases (Fisher's exact test, one-sided, p = 0.009). In 8 of the 11 report failures the reader picks the other option outright; all 3 everyday failures are "unclear". Written from a report, a decision tends to carry the warning signs the report found, even when the writer is told to make the context lean the other way.
+- **Exploratory: twins leak too.** Among cases whose context check passes, 5 of 16 report twins move the reader off the lean, against 2 of 28 everyday twins. Not pre-registered; reported as a pattern to test.
+- **Cruxes are strong in both strata** (66 of 68 flip the decision alone), as on test sets 1 and 2.
+- **Caveats.** One reader model; drafts by one model family; a few report cases draw on well-known incidents that the reader may recognise.
+
+Next, per the pre-registration: failing cases may be rewritten at most twice and checked again; cases still failing are dropped and counted; then v4 is frozen.
