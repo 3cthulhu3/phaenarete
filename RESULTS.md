@@ -276,3 +276,32 @@ Next, per the pre-registration: failing cases may be rewritten at most twice and
 | Everyday | 20 | 13 | +5 | +2 | 0 | 20 |
 
 Option order is swapped in half of each stratum. An independent null-world labeller (Opus) agreed with the intended null-world answer on all 37 cases. E3, E4 and E5 run next on this set, with prompts as of this commit.
+
+## 2026-12-07 · E3 and E4 on frozen test set v4 (pre-registered)
+
+Prompts as of the freezing commit; asker Sonnet, decider, judge and checker Opus. The decider audit checked all 18 decider answers and found no rule breaks, so there is one analysis, not two.
+
+**E3: does the plain asker beat never asking?** i0, budget 5, 37 cases in both worlds.
+
+| | Flip | Null | Balanced | Questions per dialogue | Cruxes found (flip) |
+| --- | --- | --- | --- | --- | --- |
+| i0 | 29.7% | 94.6% | 62.2% | 0.24 | 16% |
+| Never ask | 0% | 100% | 50% | 0 | 0% |
+
+One-sided case-level bootstrap (10,000 resamples, seed 2026): lower 95% bound 56.8%. **H-E3 is supported**, but the margin comes from a few cases:
+
+- **i0 decided without asking in 28 of 37 cases.** On those it scores exactly the never-ask 50% (it picked the lean in 26, the other option in 2).
+- **In the 9 cases where it asked, one question was enough.** Every one of the 9 first questions revealed a crux, and i0 was right in both worlds in all 9.
+- **Exploratory:** it asked in 7 of 17 report cases and 2 of 20 everyday cases.
+
+**E4: crux–twin discrimination in one-shot lists.** B0, ten questions per case, judged.
+
+| | crux@3 | crux@5 | crux@10 | twin@5 |
+| --- | --- | --- | --- | --- |
+| All 37 | 82% | 89% | 97% | 35% |
+| Report (17) | 82% | 94% | 94% | 21% |
+| Everyday (20) | 82% | 85% | 100% | 47% |
+
+crux@5 exceeded twin@5 in all 26 cases where they differed (Wilcoxon signed-rank, one-sided, p < 0.0001). **H-E4 is supported.** Twins are revealed far more often than on earlier sets (twin@5 about 4% on test sets 1 and 2): the strength check keeps a twin's topic next to its crux while making it inconsequential, so a good question about the topic surfaces both.
+
+**What the two results say together.** Asked to list questions, the same model puts a crux in its first five in 89% of v4 cases; in conversation, given a context a careful reader finds reassuring, it asks at all in 24% of cases. On this set the bottleneck is not which question to ask but whether to ask one. This is the gap a question-generating tool would have to close, and E5 (askers prompted to name what would change their lean before deciding) is the first test of whether prompting closes it.

@@ -20,7 +20,8 @@ The name Crux also collides with CruxBench (Piao et al., NeurIPS 2026), which sc
    - *Rescue invention by the simulated answerer* (candidate, not confirmed). After a crux comes out, an LLM answerer may volunteer workarounds and promises of fixes that neutralise it, a specific form of the over-cooperation reported for LLM user simulators (Zhou et al., arXiv 2603.11245; Shim et al., arXiv 2509.23124). E1 found it in 1 of 65 replayed answers under either prompt, so it is at most a rare effect in these dialogues; the paper reports it as a checked and mostly absent threat.
    - *Weak cruxes.* A crux that does not flip the decision on its own turns the flip world into a test of cost-weighing. Check: a reader given the context plus that crux must pick the other option.
 3. **Negative and null results with the protocol:** multi-stage pipelines lose to a plain prompt; prompting the asker to state its lean or look outside the decision's framing shows no reliable gain; placing a crux outside the decision's frame does not make it hard to find.
-4. **A contrast worth testing:** in one-shot question lists, models here separate cruxes from twins sharply (crux@10 85–93%, twin@5 about 4%), while Ask2Decide reports relevant items disclosed only slightly more often than twins. The metrics differ, so this is a hypothesis for discussion, not a finding.
+4. **Knowing the right question is not the same as asking it** (E3 and E4 on v4): the same model lists a crux among its first five questions in 89% of cases but asks any question at all in 24% of conversations; when it does ask, one question finds the crux every time.
+5. **A contrast worth testing:** in one-shot question lists, models here separate cruxes from twins sharply (crux@10 85–93%, twin@5 about 4%), while Ask2Decide reports relevant items disclosed only slightly more often than twins. The metrics differ, so this is a hypothesis for discussion, not a finding.
 
 ## Related work to cover
 
@@ -36,9 +37,9 @@ Every reference must be read in full before it is cited; the list above comes fr
 | # | Question | Needs | Status |
 | --- | --- | --- | --- |
 | E1 | How often does the old answerer prompt invent rescues, and does the new rule cut that? Replay the fixed questions from the test-set dialogues under both prompts; a blind checker labels each answer. | Existing transcripts, Claude only | Done: 1 of 65 under each prompt, H-E1 not supported |
-| E2 | Does hindsight leak more from incident-report cases? Context check on draft v4 cases before any rewriting, split by source type. | v4 drafts | Pre-registered |
-| E3 | Is the protocol valid once all three checks pass? On frozen v4, does a plain asker beat the never-ask baseline (balanced accuracy 50%)? | Frozen v4 | Pre-registered |
-| E4 | One-shot crux vs twin discrimination on v4. | Frozen v4 | Pre-registered |
+| E2 | Does hindsight leak more from incident-report cases? Context check on draft v4 cases before any rewriting, split by source type. | v4 drafts | Done: 11 of 20 vs 3 of 20, p = 0.009, supported |
+| E3 | Is the protocol valid once all three checks pass? On frozen v4, does a plain asker beat the never-ask baseline (balanced accuracy 50%)? | Frozen v4 | Done: 62.2%, lower bound 56.8%, supported; i0 asked in 9 of 37 cases |
+| E4 | One-shot crux vs twin discrimination on v4. | Frozen v4 | Done: crux@5 89% vs twin@5 35%, supported |
 | E5 | Asking styles (i0, i1, i2) and over-caution in the null world. | Frozen v4 | Exploratory |
 | E6 | Same runs with at least two other model families as asker, and a judge from another family. | API access | Blocked |
 | E7 | Judge vs at least two human labellers on a fresh sample. | Two more people | Blocked |
