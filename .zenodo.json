@@ -1,0 +1,9 @@
+{
+  "title": "Phaenarete and Crux: decision-relevant questions and a hidden-fact benchmark",
+  "upload_type": "software",
+  "description": "<p>Working repository for Phaenarete, an AI that generates the questions a decision hinges on, and Crux, a benchmark that hides a decisive fact (a crux) and a same-topic, inconsequential fact (a twin) behind a case and scores which one an asker uncovers, in a world where the crux is true and one where it is not.</p><p>This release archives the pre-registration (paper/PREREG.md) and the working theory with its predictions (paper/THEORY.md) before experiment E5 is run, together with all code, prompts, public cases and the results log (RESULTS.md). Private test cases and model outputs are not included.</p>",
+  "creators": [{"name": "d3st1n4"}],
+  "license": "MIT",
+  "keywords": ["question asking", "value of information", "decision support", "benchmark", "LLM evaluation", "pre-registration"],
+  "notes": "Code is licensed under MIT; the public cases in cases/ are licensed under CC BY 4.0 (see cases/LICENSE.md)."
+}
