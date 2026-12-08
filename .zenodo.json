@@ -1,9 +1,20 @@
 {
-  "title": "Phaenarete and Crux: decision-relevant questions and a hidden-fact benchmark",
+  "title": "Phaenarete and Crux: the questions a decision hinges on",
   "upload_type": "software",
-  "description": "<p>Working repository for Phaenarete, an AI that generates the questions a decision hinges on, and Crux, a benchmark that hides a decisive fact (a crux) and a same-topic, inconsequential fact (a twin) behind a case and scores which one an asker uncovers, in a world where the crux is true and one where it is not.</p><p>This release archives the pre-registration (paper/PREREG.md) and the working theory with its predictions (paper/THEORY.md) before experiment E5 is run, together with all code, prompts, public cases and the results log (RESULTS.md). Private test cases and model outputs are not included.</p>",
-  "creators": [{"name": "d3st1n4"}],
+  "description": "<p><em>Non responsa, sed quaestiones.</em></p><p>Phaenarete midwifes the questions a decision hinges on; Crux hides the decisive fact behind a charming decoy and scores who asks for which.</p><p>Named after Socrates' mother, a midwife, Phaenarete does not answer for the person who must decide. It draws out the question whose answer would change what they should do: not the merely relevant question, nor the merely interesting one, but the one the decision turns on.</p><p>Crux is how that claim is put to the test. Each case is a two-option decision told in the decider's own voice, with facts they know but never thought to mention. One is the crux: if it is true, the other option is right. Beside it stands a twin, a decoy on the same subject, just as plausible and just as worth asking about, that changes nothing. Every case is played twice. In one world the crux is true; in the other only the decoy is. An asker scores only by finding the crux when it is there and holding its course when it is not, so both blindness and needless caution cost.</p><p>What the work has found so far, all with one model family:</p><ul><li>Cases written from real incident reports carry the report's hindsight into the story: 11 of 20 such drafts already point to the cautious choice before any hidden fact is told, against 3 of 20 everyday cases (Fisher's exact test, p = 0.009; pre-registered).</li><li>Knowing the question is not asking it. On 37 cases that pass every check, the model puts a crux among its first five questions 89% of the time, yet in conversation it asks anything at all in only 9 cases. Each of those 9 questions found a crux (pre-registered).</li><li>Elaborate question pipelines did not beat a plain prompt.</li></ul><p>This release (v0.4.0) seals the project's working theory and pre-registration before experiment E5 is run, so that its predictions can be checked against what follows. It contains the code, prompts, public cases, the dated results log (RESULTS.md), the pre-registration (paper/PREREG.md) and the theory (paper/THEORY.md). Private test cases and model outputs are not included.</p><p>Code: MIT. Public cases: CC BY 4.0.</p>",
+  "creators": [
+    {
+      "name": "d3st1n4"
+    }
+  ],
   "license": "MIT",
-  "keywords": ["question asking", "value of information", "decision support", "benchmark", "LLM evaluation", "pre-registration"],
+  "keywords": [
+    "question asking",
+    "value of information",
+    "decision support",
+    "benchmark",
+    "LLM evaluation",
+    "pre-registration"
+  ],
   "notes": "Code is licensed under MIT; the public cases in cases/ are licensed under CC BY 4.0 (see cases/LICENSE.md)."
 }
