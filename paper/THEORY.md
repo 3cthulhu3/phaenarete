@@ -69,6 +69,7 @@ The map has two sources:
 ## 7. Predictions, all testable in the closed world
 
 1. **E5.** On v4, askers prompted to state their lean and what would change it (i1, i2) will have substantially higher flip-world accuracy than i0, at least 60% against i0's 29.7%. Their null-world accuracy will stay close to i0's 94.6%, at least 85%, because v4 is a falsification regime. Recorded before the E5 run.
+   *Outcome (2026-12-09, added after the run; the prediction above is unchanged):* held for both arms. i1 scored 91.9% flip and 86.5% null; i2 scored 91.9% and 91.9%. Without the 15 dialogues where the decider broke a rule, i1 scored 90.0% and 88.6%, and i2 94.1% and 94.1%. The remaining flip-world errors are all early stops after one or two questions, which is the false-licensing failure of the update threshold (section 8). See RESULTS.md.
 2. On the same case, raising stakes and irreversibility raises the plain asker's asking rate; changing the true probability of a crux, which the asker cannot see, does not.
 3. Moving the context-implied prior towards the threshold (for example by removing reassurances) maximises both how often the asker asks and how much asking is worth.
 4. Cruxes based on undocumented, novel mechanisms are found less often than documented ones with equal anchoring in the text.

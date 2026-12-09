@@ -44,7 +44,7 @@ Every reference must be read in full before it is cited; the list above comes fr
 | E2 | Does hindsight leak more from incident-report cases? Context check on draft v4 cases before any rewriting, split by source type. | v4 drafts | Done: 11 of 20 vs 3 of 20, p = 0.009, supported |
 | E3 | Is the protocol valid once all three checks pass? On frozen v4, does a plain asker beat the never-ask baseline (balanced accuracy 50%)? | Frozen v4 | Done: 62.2%, lower bound 56.8%, supported; i0 asked in 9 of 37 cases |
 | E4 | One-shot crux vs twin discrimination on v4. | Frozen v4 | Done: crux@5 89% vs twin@5 35%, supported |
-| E5 | Asking styles (i0, i1, i2) and over-caution in the null world. | Frozen v4 | Exploratory |
+| E5 | Asking styles (i0, i1, i2) and over-caution in the null world. | Frozen v4 | Done (exploratory): i1 and i2 reach 92% flip and 87–92% null against i0's 30% and 95%, as predicted in THEORY.md |
 | E6 | Same runs with at least two other model families as asker, and a judge from another family. | API access | Blocked |
 | E7 | Judge vs at least two human labellers on a fresh sample. | Two more people | Blocked |
 

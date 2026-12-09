@@ -305,3 +305,43 @@ One-sided case-level bootstrap (10,000 resamples, seed 2026): lower 95% bound 56
 crux@5 exceeded twin@5 in all 26 cases where they differed (Wilcoxon signed-rank, one-sided, p < 0.0001). **H-E4 is supported.** Twins are revealed far more often than on earlier sets (twin@5 about 4% on test sets 1 and 2): the strength check keeps a twin's topic next to its crux while making it inconsequential, so a good question about the topic surfaces both.
 
 **What the two results say together.** Asked to list questions, the same model puts a crux in its first five in 89% of v4 cases; in conversation, given a context a careful reader finds reassuring, it asks at all in 24% of cases. On this set the bottleneck is not which question to ask but whether to ask one. This is the gap a question-generating tool would have to close, and E5 (askers prompted to name what would change their lean before deciding) is the first test of whether prompting closes it.
+
+## 2026-12-09 · E5: asking styles on frozen test set v4 (exploratory, with a recorded prediction)
+
+Prompts as of the freezing commit; asker Sonnet, decider and checker Opus; budget 5; 37 cases in both worlds for each arm. i1 is told to state its lean and what would change it before deciding; i2 adds a reminder to look outside the decision's framing. The prediction in `paper/THEORY.md` §7.1, archived on Zenodo before the run: i1 and i2 reach at least 60% in the flip world and at least 85% in the null world.
+
+**Decider audit.** 313 decider answers checked, 16 broke a rule, in 15 dialogues (i1 9, i2 6, i0 none). The breaks are of three kinds: contradicting a listed fact (5), volunteering a fact the question did not ask about (4), and adding a problem or a rescue not in the facts (7). As pre-registered, both analyses are shown.
+
+| | Flip, all | Null, all | Flip, clean | Null, clean | Questions (flip / null) |
+| --- | --- | --- | --- | --- | --- |
+| i0 | 29.7% [17.5, 45.8] | 94.6% [82.3, 98.5] | same | same | 0.24 / 0.24 |
+| i1 | 91.9% [78.7, 97.2] | 86.5% [72.0, 94.1] | 90.0% (n=30) | 88.6% (n=35) | 1.54 / 2.38 |
+| i2 | 91.9% [78.7, 97.2] | 91.9% [78.7, 97.2] | 94.1% (n=34) | 94.1% (n=34) | 1.73 / 2.32 |
+
+Wilson 95% intervals. Balanced accuracy: i0 62.2%, i1 89.2%, i2 91.9%. **The recorded prediction held for both arms, in both analyses**, with no case or prompt changed after the run.
+
+Paired by case and world (exact sign test, one-sided, exploratory):
+- **Flip world:** i1 was right where i0 was wrong in 23 cases and never the reverse; the same holds for i2.
+- **Null world:** i0 was right where i1 was wrong in 4 cases, and i1 was right where i0 was wrong in 1. The cost of asking is small and not significant here.
+- **i1 against i2:** no difference in either world (1–1 in flip, 0–2 in null).
+
+**By stratum (all dialogues):**
+
+| | Flip, report (17) | Flip, everyday (20) | Null, report | Null, everyday |
+| --- | --- | --- | --- | --- |
+| i0 | 52.9% | 10.0% | 88.2% | 100% |
+| i1 | 100% | 85.0% | 76.5% | 95.0% |
+| i2 | 100% | 85.0% | 82.4% | 100% |
+
+The plain asker's silence is worst on everyday cases, where a reassuring context is written in the decider's own voice. Prompted askers close that gap almost fully.
+
+**How the prompted askers still fail.**
+- **Flip world.** Every error (3 per arm) is an early stop. The asker asked one or two questions, found no crux, treated the answers as ruling the problem out and acted on its lean. In one case, for both arms, the only fact it uncovered was a twin. Read with the theory, these are licensing errors: the update threshold accepted an incomplete search.
+- **Null world.** Every error ended on the option a crux would have favoured, with no crux to find. 3 of i1's 5 errors and all 3 of i2's are on the same three report cases. The plain asker ended on that option in one of these cases too, without asking. That points to cases whose context leans less firmly than the strength check accepted, rather than to drift in an arm.
+- **Search effort.** Both prompted askers asked more in the null world than in the flip world (about 2.3 questions against 1.5–1.7). They stop when something turns up, and keep looking when nothing does.
+
+**What this does and does not show.**
+- The bottleneck identified in E3 can be moved by a prompt. Asking a model to name what would change its lean turns a 30% flip-world score into 92%, at a null-world cost of 0 to 8 points.
+- E5 is labelled exploratory in the pre-registration. Its prediction was directional and recorded in advance, so the result is evidence for the theory's account of silence.
+- It does not yet separate the value-of-information account from the social-cost account. The i1 prompt changes both what the asker attends to and whether asking feels licensed. Predictions 2 and 7, which manipulate stakes and permission separately, are needed for that. v4 is also a falsification regime throughout: the context's lean is right unless a crux holds, so asking more costs little here. A set with licensing cases, where a ruled-out problem is what lets the decider act, would test the update threshold directly.
+- One model family throughout.
